@@ -79,7 +79,7 @@
   <h2 class="brief-h" id="brief-h"><i class="sym" data-sym="funnel"></i><span lang="zh">一览</span><span lang="en">At a glance</span></h2>
   <dl>
     <div><dt><span lang="zh">我的角色</span><span lang="en">Role</span></dt><dd><span lang="zh">独立负责流量诊断智能化，包括两个产品的设计、数据基建和上线。</span><span lang="en">Sole owner of traffic-diagnosis automation, covering product design, data groundwork and launch for two tools.</span></dd></div>
-    <div><dt><span lang="zh">做了什么</span><span lang="en">What I did</span></dt><dd><span lang="zh">设计代码与模型分工的诊断架构，按准确率链路逐环补强；把 2,247 条降权与过滤规则翻译成业务语言并决定透出范围；同一套能力做成给推荐产研的 CLI 和给运营的 Oncall 助手。</span><span lang="en">Designed a diagnosis architecture that splits work between code and model, and raised accuracy step by step along the chain; translated 2,247 deboost and filter rules into business language and decided what ops can see; shipped the same engine as a CLI for rec engineers and an on-call assistant for ops.</span></dd></div>
+    <div><dt><span lang="zh">做了什么</span><span lang="en">What I did</span></dt><dd><span lang="zh">设计代码与模型分工的诊断架构，按准确率链路逐环补强；把 2,247 条降权与过滤规则翻译成业务语言并决定透出范围；同一套能力做成给推荐产研的 CLI 和给运营的 Oncall 助手；用一千条样本的批量分析，把「高爆低转」从逐条排查变成分流规则。</span><span lang="en">Designed a diagnosis architecture that splits work between code and model, and raised accuracy step by step along the chain; translated 2,247 deboost and filter rules into business language and decided what ops can see; shipped the same engine as a CLI for rec engineers and an on-call assistant for ops; used a 1,000-item batch analysis to turn high exposure with low conversion from case-by-case checks into triage rules.</span></dd></div>
     <div><dt><span lang="zh">结果</span><span lang="en">Results</span></dt><dd class="res"><span lang="zh">事前拦截率 +23.47pp，单均值班工时 0.54h → 0.33h，日均调用 100+。</span><span lang="en">Pre-ticket deflection +23.47pp, on-call time per ticket 0.54h → 0.33h, 100+ daily calls.</span></dd></div>
   </dl>
 </section>
@@ -303,13 +303,72 @@ exposure       1,784   68.0%    70.0%      0.97</span>
 <section class="chap" aria-labelledby="h-8">
   <h2 class="chap-h" id="h-8"><span lang="zh">从单条 case 到策略问题</span><span lang="en">From single cases to a strategy question</span></h2>
   <div class="chap-b">
-    <p><span lang="zh">工具跑起来之后，可以批量看 case 了。以「高爆低转」为例：单看一条像是异常，批量看一千条视频后发现，曝光越大、触达人群越宽，转化率随之下降是常态。值得关注的是高转化内容的供给够不够，而不是去压高曝光的内容。</span><span lang="en">Once the tool was running, cases could be read in bulk. Take high exposure with low conversion: one case looks like an anomaly, but across a thousand videos, conversion normally falls as exposure grows and the audience widens. The question worth asking is whether there is enough high-converting supply, not how to push down high-exposure content.</span></p>
-    <p><span lang="zh">低转化再分两种来源处理：一种是受众错配，商品卡被推给了没有购买意图的人；另一种是商品本身吸引力不足。前者看分发，后者看品类基线、价格和商详。这套批量分析后来也做成了 CLI 上的模板。</span><span lang="en">Low conversion is then split by source. One is audience mismatch, where the product card reaches people with no purchase intent; the other is a product that is simply less attractive. The first is a distribution question; the second goes to category baselines, price and the product page. This batch analysis later became one of the CLI templates.</span></p>
-    <figure class="fig panel">
-      <div class="panel-h"><h3><span lang="zh">一千条视频的曝光与转化率</span><span lang="en">Exposure and conversion across 1,000 videos</span></h3><span><span lang="zh">彩色点为曝光高且转化率高的少数视频</span><span lang="en">coloured: the few with both high exposure and high conversion</span></span></div>
-      <div class="chart" id="ch-scatter"></div>
-      <figcaption class="fig-cap"><span lang="zh">示意数据。横轴为曝光（对数刻度），纵轴为转化率，曲线为整体趋势。</span><span lang="en">Illustrative data. The horizontal axis is exposure on a log scale, the vertical axis is conversion rate, and the line shows the overall trend.</span></figcaption>
+    <p class="lead"><span lang="zh">工具跑起来之后，可以批量看 case 了。「高爆低转」是被问得最多的一类：曝光很高，转化却很低，商家和运营往往认为是推荐出了问题。</span><span lang="en">Once the tool was running, cases could be read in bulk. High exposure with low conversion was the most common question: lots of impressions, few orders, and merchants and ops usually assumed something was wrong with recommendation.</span></p>
+    <p><span lang="zh">我取了单日的一千条样本，视频和直播各五百条，放在一起看。单看一条像是异常，一千条放在一起就能看到：曝光越大、触达人群越宽，转化率随之下降，是普遍规律。</span><span lang="en">I took a one-day sample of 1,000 items, 500 videos and 500 livestreams, and read them together. One case looks like an anomaly; a thousand side by side show that conversion falls as exposure grows and the audience widens. It is the general pattern.</span></p>
+    <figure class="fig panel hx" id="hx-scatter">
+      <div class="panel-h"><h3><span lang="zh">一千条内容的曝光与转化率</span><span lang="en">Exposure and conversion across 1,000 items</span></h3>
+        <div class="seg-mini" role="group" data-aria-zh="筛选内容类型" data-aria-en="Filter by type" aria-label="筛选内容类型">
+          <button type="button" data-t="all" aria-pressed="true"><span lang="zh">全部</span><span lang="en">All</span></button><button type="button" data-t="v" aria-pressed="false"><span lang="zh">视频</span><span lang="en">Video</span></button><button type="button" data-t="l" aria-pressed="false"><span lang="zh">直播</span><span lang="en">Live</span></button>
+        </div></div>
+      <div class="hx-legend"><span><i class="lg-v"></i><span lang="zh">视频</span><span lang="en">Video</span></span><span><i class="lg-l"></i><span lang="zh">直播</span><span lang="en">Live</span></span><span><i class="lg-band"></i><span lang="zh">各曝光段的中间一半</span><span lang="en">middle half per exposure band</span></span><span><i class="lg-hot"></i><span lang="zh">曝光高且转化也高</span><span lang="en">high exposure and high conversion</span></span></div>
+      <div class="chart hx-chart" id="ch-scatter"></div>
+      <div class="hx-tip" role="status" aria-live="polite" hidden></div>
+      <figcaption class="fig-cap"><span lang="zh">示意数据。横轴为曝光（对数刻度），纵轴为转化率；折线为各曝光段的中位数。悬停可读单点数值。</span><span lang="en">Illustrative data. Exposure on a log scale against conversion rate; the line is the median of each exposure band. Hover to read a point.</span></figcaption>
     </figure>
+    <h3 class="sub-h"><span lang="zh">五个常见看法，批量看之后的结论</span><span lang="en">Five common views, and what the batch showed</span></h3>
+    <p class="ch-note"><span lang="zh">点开每一张卡片，看批量分析之后的结论。</span><span lang="en">Open each card to see what the batch analysis showed.</span></p>
+    <ol class="myths">
+        <li><button type="button" class="myth" aria-pressed="false"><span class="m-n num">1</span><span class="m-q"><small><span lang="zh">常见看法</span><span lang="en">Common view</span></small><span lang="zh">高爆低转是异常，要逐条找原因。</span><span lang="en">High exposure with low conversion is an anomaly; each case needs its own cause.</span></span><span class="m-a"><small><span lang="zh">批量看之后</span><span lang="en">After the batch view</span></small><span lang="zh">转化率是「曝光之后下单」的比例。曝光越大，内容越会推到购买意图更低的人群里，放在内容层面看，曝光高、转化低几乎是必然的。真正值得看的，是单次请求层面的「互动高、转化低」。</span><span lang="en">Conversion is orders per impression. Wider reach means more people with little intent to buy, so at content level high exposure with low conversion is nearly guaranteed. The useful signal is high engagement with low conversion per request.</span></span></button></li>
+        <li><button type="button" class="myth" aria-pressed="false"><span class="m-n num">2</span><span class="m-q"><small><span lang="zh">常见看法</span><span lang="en">Common view</span></small><span lang="zh">把曝光高的内容压下去就好。</span><span lang="en">Just push the high-exposure content down.</span></span><span class="m-a"><small><span lang="zh">批量看之后</span><span lang="en">After the batch view</span></small><span lang="zh">曝光高是排序给出的结果，事后限流只是把结果截掉一段，并没有改变原因。问题的核心在转化低，而不在曝光高。</span><span lang="en">High exposure is the output of ranking. Throttling afterwards only trims that output; it does not change the cause. The real issue is the low conversion, not the high exposure.</span></span></button></li>
+        <li><button type="button" class="myth" aria-pressed="false"><span class="m-n num">3</span><span class="m-q"><small><span lang="zh">常见看法</span><span lang="en">Common view</span></small><span lang="zh">排序偏爱低转化内容，挤掉了高转化内容。</span><span lang="en">Ranking favours low-converting content and crowds out the good stuff.</span></span><span class="m-a"><small><span lang="zh">批量看之后</span><span lang="en">After the batch view</span></small><span lang="zh">排序只能在候选里挑最好的，结果不会好过候选里最好的那一条。如果高转化内容进不来，瓶颈在候选的供给，而不在排序。</span><span lang="en">Ranking can only pick the best of its candidates; the result can never beat the best candidate. If high-converting content is not in the pool, the bottleneck is supply, not ranking.</span></span></button></li>
+        <li><button type="button" class="myth" aria-pressed="false"><span class="m-n num">4</span><span class="m-q"><small><span lang="zh">常见看法</span><span lang="en">Common view</span></small><span lang="zh">改一改排序公式的结构就能调好。</span><span lang="en">Changing the structure of the ranking formula will fix it.</span></span><span class="m-a"><small><span lang="zh">批量看之后</span><span lang="en">After the batch view</span></small><span lang="zh">公式里各个目标的系数，才是调节灵敏度的旋钮。而且互动类预估本身偏高，再乘上一个大系数，偏差会被放大。</span><span lang="en">The weights on each objective are the real sensitivity knobs. Engagement predictions also run high on their own, so multiplying them by a large weight amplifies the error.</span></span></button></li>
+        <li><button type="button" class="myth" aria-pressed="false"><span class="m-n num">5</span><span class="m-q"><small><span lang="zh">常见看法</span><span lang="en">Common view</span></small><span lang="zh">逐个 case 特殊处理。</span><span lang="en">Handle each case one by one.</span></span><span class="m-a"><small><span lang="zh">批量看之后</span><span lang="en">After the batch view</span></small><span lang="zh">全局系数控制的是「不想要的流量」占多少；逐条处理像打地鼠，处理不完，也会互相干扰。</span><span lang="en">A global weight controls how much of the unwanted traffic there is overall. Fixing cases one at a time is whack-a-mole: it never ends, and the fixes interfere with each other.</span></span></button></li>
+    </ol>
+    <figure class="fig split hx-two">
+      <div class="panel">
+        <div class="panel-h"><h3><span lang="zh">曝光越大，人群的购买意图越低</span><span lang="en">Wider reach, lower purchase intent</span></h3><span><span lang="zh">看法 1</span><span lang="en">View 1</span></span></div>
+        <div class="chart" id="ch-intent"></div>
+        <p class="ch-note"><span lang="zh">每根柱是一档曝光量，颜色是曝光落在哪类人群上；折线是这一档的整体转化率。</span><span lang="en">Each bar is an exposure band, coloured by who the impressions reached; the line is the band's overall conversion.</span></p>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h3><span lang="zh">排序不变，只加供给</span><span lang="en">Same ranking, more supply</span></h3><span><span lang="zh">看法 3</span><span lang="en">View 3</span></span></div>
+        <div class="chart" id="ch-supply"></div>
+        <div class="sup-ctl"><label for="sup-r"><span lang="zh">高转化候选的占比</span><span lang="en">Share of high-converting candidates</span></label><output for="sup-r" class="num">10%</output>
+          <input type="range" id="sup-r" min="5" max="40" step="1" value="10"></div>
+        <p class="ch-note"><span lang="zh">每个点是一条候选，颜色越深转化越高；排序挑出得分最高的 8 条。拖动滑块只改变候选池，排序规则不变。</span><span lang="en">Each dot is a candidate; darker means higher conversion. Ranking picks the top 8 by score. The slider changes only the pool, not the ranking rule.</span></p>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">两张图均为示意数据。</span><span lang="en">Both charts use illustrative data.</span></figcaption>
+    </figure>
+    <p style="margin-top:36px"><span lang="zh">所以要回答的不是「为什么这条转化低」，而是两个更具体的问题：低转化来自哪里，高转化内容的供给够不够。低转化有两种来源，处理方式完全不同，需要先分流：</span><span lang="en">So the question is not “why is this one converting badly” but two sharper ones: where does the low conversion come from, and is there enough high-converting supply? Low conversion has two sources that call for very different fixes, so the first step is to tell them apart:</span></p>
+    <figure class="fig panel triage" id="triage">
+      <div class="panel-h"><h3><span lang="zh">低转化，先分清是哪一种</span><span lang="en">Low conversion: first tell which kind</span></h3>
+        <div class="tri-pick" role="group" data-aria-zh="选择示例" data-aria-en="Pick an example" aria-label="选择示例">
+          <button type="button" data-path="mis" aria-pressed="true"><span lang="zh">例 A：商品卡展示很多</span><span lang="en">Example A: product card shown a lot</span></button>
+          <button type="button" data-path="weak" aria-pressed="false"><span lang="zh">例 B：转化预估就低</span><span lang="en">Example B: low predicted conversion</span></button>
+        </div></div>
+      <div class="tri">
+        <div class="t-root"><b><span lang="zh">一条内容：曝光高，转化低</span><span lang="en">An item: high exposure, low conversion</span></b></div>
+        <div class="t-q"><span><span lang="zh">商品卡的展示量，和电商精排给出的量相比是否明显偏高？转化预估本身高不高？</span><span lang="en">Is the product card shown far more than e-commerce ranking would send? Is predicted conversion itself low?</span></span></div>
+        <div class="t-branches">
+          <div class="t-br" data-path="mis">
+            <p class="t-cond"><span lang="zh">展示量偏高，转化预估不低</span><span lang="en">Card shown far more; predicted conversion is fine</span></p>
+            <div class="t-leaf"><h4><span lang="zh">受众错配</span><span lang="en">Audience mismatch</span></h4><p><span lang="zh">商品卡跟着内容一起播放，几乎每次播放都会展示，绕过了电商精排，被推给了没有购买意图的人。</span><span lang="en">The product card rides along with the content and shows on nearly every play, bypassing e-commerce ranking and reaching people with no intent to buy.</span></p>
+              <p class="t-do"><b><span lang="zh">下一步</span><span lang="en">Next</span></b><span lang="zh">看分发通道，不查商品。</span><span lang="en">Look at the distribution channel, not the product.</span></p></div>
+          </div>
+          <div class="t-br" data-path="weak">
+            <p class="t-cond"><span lang="zh">展示量正常，转化预估低且校准准确</span><span lang="en">Card share normal; predicted conversion low and well calibrated</span></p>
+            <div class="t-leaf"><h4><span lang="zh">商品吸引力不足</span><span lang="en">The product is less attractive</span></h4><p><span lang="zh">对有购买意图的人，商品本身也不够有吸引力。</span><span lang="en">Even people who intend to buy are not drawn to this product.</span></p>
+              <ol class="t-steps"><li><span lang="zh">品类基线</span><span lang="en">Category baseline</span></li><li><span lang="zh">价格竞争力</span><span lang="en">Price</span></li><li><span lang="zh">商详漏斗</span><span lang="en">Product page funnel</span></li><li><span lang="zh">近期差评</span><span lang="en">Recent bad reviews</span></li><li><span lang="zh">商家履约</span><span lang="en">Fulfilment</span></li></ol></div>
+          </div>
+        </div>
+      </div>
+      <div class="quad-wrap">
+        <div class="chart" id="ch-quad"></div>
+        <p class="ch-note"><span lang="zh">每个点是一条高曝光低转化的内容。横轴：商品卡展示量是电商精排输出量的几倍；纵轴：转化预估。虚线为示意分界。</span><span lang="en">Each dot is a high-exposure, low-conversion item. Across: how many times the product card was shown relative to e-commerce ranking output. Up: predicted conversion. Dashed lines are illustrative cut-offs.</span></p>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">分流规则按批量分析整理，判断阈值未在此列出。</span><span lang="en">The triage rules come from the batch analysis; thresholds are not shown here.</span></figcaption>
+    </figure>
+    <p style="margin-top:32px"><span lang="zh">这套批量分析和分流规则后来做成了 CLI 上的「高爆低转」模板，运营再遇到同类问题，可以直接跑模板，先分流再定位。对策略侧，它把讨论从「要不要压某条高曝光内容」转到了「怎么补高转化内容的供给」和「全局系数怎么设」。</span><span lang="en">The batch analysis and triage rules later became the high-exposure-low-conversion template on the CLI, so ops can run it directly on similar cases: triage first, then locate. On the strategy side, it moved the discussion from “should we push this high-exposure item down” to “how do we add high-converting supply” and “where should the global weights sit”.</span></p>
   </div>
 </section>
 </div>
@@ -366,16 +425,6 @@ addEventListener('DOMContentLoaded', () => {
     if (w - x0 > 120){ s += Charts.txt(x0, H - 46, '+23.47pp', {size:26, serif:1, fill:P.cInk}) + Charts.txt(x0, H - 24, Site.t({zh:'每 100 个高频问题中，', en:'Of every 100 common'}), {size:13, fill:P.ink2}) + Charts.txt(x0, H - 6, Site.t({zh:'多拦截约 23 个', en:'questions, ~23 more'}), {size:13, fill:P.ink2}); }
     return s + '</svg>'; });
 
-  // 1,000 illustrative videos: conversion falls as exposure grows
-  let seed = 11; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647;
-  const gauss = () => { let u = 0; for (let i = 0; i < 4; i++) u += rnd(); return (u - 2)/1.15; };
-  const pts = [];
-  for (let i = 0; i < 1000; i++){ const lx = 3 + 3*Math.pow(rnd(), 1.35), x = Math.pow(10, lx);
-    const y = Math.max(.05, 5.2 - 1.25*(lx - 3) + gauss()*1.05*(1.15 - (lx - 3)*.2)); pts.push([x, +y.toFixed(2)]); }
-  Charts.scatter(document.getElementById('ch-scatter'), {points:pts, height:300, trend:'log', title:{zh:'曝光与转化率，示意数据', en:'Exposure vs conversion, illustrative'},
-    x:{log:true, domain:[1e3, 1e6], fmt:v => v >= 1e6 ? (v/1e6) + 'M' : v >= 1e3 ? (v/1e3) + 'K' : v, label:{zh:'曝光', en:'Exposure'}},
-    y:{max:8, fmt:v => v + '%', label:{zh:'转化率', en:'Conversion rate'}},
-    highlight:p => p[0] > 4e4 && p[1] > 5.2 - 1.25*(Math.log10(p[0]) - 3) + 0.75});
 });
 </script>
 <script type="module">
