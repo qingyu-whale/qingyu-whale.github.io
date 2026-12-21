@@ -16,10 +16,10 @@ const T = o => S.t(o), B = (zh, en) => S.B(zh, en);
 const f1 = v => (Math.round(v*10)/10).toFixed(1);
 
 const ADS = [
-  {id:'A', name:{zh:'美妆', en:'Beauty'},        ctr:2.0, cvr:1.5, bid:120},
-  {id:'B', name:{zh:'零食爆品', en:'Hit snack'},  ctr:3.0, cvr:4.0, bid:25, boost:true},
-  {id:'C', name:{zh:'家清', en:'Cleaning'},       ctr:1.8, cvr:2.5, bid:60},
-  {id:'D', name:{zh:'服饰', en:'Apparel'},        ctr:1.5, cvr:1.2, bid:150}
+  {id:'A', name:{zh:'粉底液', en:'Foundation'},        ctr:2.0, cvr:1.5, bid:120},
+  {id:'B', name:{zh:'坚果礼盒', en:'Nut gift box'},  ctr:3.0, cvr:4.0, bid:25, boost:true},
+  {id:'C', name:{zh:'洗衣凝珠', en:'Laundry pods'},       ctr:1.8, cvr:2.5, bid:60},
+  {id:'D', name:{zh:'羽绒服', en:'Down jacket'},        ctr:1.5, cvr:1.2, bid:150}
 ];
 ADS.forEach((a, i) => { a.i = i; a.ecpm = a.ctr/100*a.cvr/100*a.bid*1000; });
 const B_REAL_CVR = {acc:4.0, under:5.0};   // scenario: the model is right about B, or underrates it

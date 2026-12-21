@@ -42,7 +42,7 @@
       <p class="sub"><span lang="zh"><span class="cl">快手电商广告的扶持策略，</span><span class="cl">以及美团小象超市的首页货架改版。</span></span><span lang="en">Ad-boosting strategies at Kuaishou <span class="nw">e-commerce</span>, and homepage shelf redesigns at Meituan&#39;s Xiaoxiang Supermarket.</span></p>
       <p class="info"><span><span lang="zh">快手</span><span lang="en">Kuaishou</span></span><span><span lang="zh">电商广告产品部，广告策略产品实习生，</span><span lang="en">E-commerce Ads, ad strategy product intern, </span><span class="num">2025.12–2026.03</span></span></p>
       <p class="info"><span><span lang="zh">美团</span><span lang="en">Meituan</span></span><span><span lang="zh">小象超市，商城产品经理实习生，</span><span lang="en">Xiaoxiang Supermarket, store product intern, </span><span class="num">2025.03–2025.07</span></span></p>
-      <p class="muted" style="max-width:30em"><span lang="zh">图中示意的是一次广告竞价，四条广告竞争同一个广告位。调价系数会提高 B 的排序分，系数超过 1.2 时 B 排到第一；图下的说明框给出这次替换的预期花费 diff。</span><span lang="en">The figure illustrates a single ad auction in which four ads compete for one slot. A bid multiplier raises B&#39;s ranking score, and once it exceeds 1.2, B moves into first place. The box below the figure gives the expected-spend delta of that swap.</span></p>
+      <p class="muted" style="max-width:30em"><span lang="zh">图中示意的是一次广告竞价：四个商品（SPU）的广告竞争同一个广告位。调价系数只作用在单个商品 B 上，提高它的排序分，系数超过 1.2 时 B 排到第一；图下的说明框给出这次替换的预期花费 diff。</span><span lang="en">The figure illustrates a single ad auction in which ads for four products (SPUs) compete for one slot. The bid multiplier applies to product B alone and raises its ranking score, and once it exceeds 1.2, B moves into first place. The box below the figure gives the expected-spend delta of that swap.</span></p>
     </div>
 
     <div class="phead-vis">
@@ -99,7 +99,7 @@
   <h2 id="co-ks"><span lang="zh">快手</span><span lang="en">Kuaishou</span></h2>
   <div class="co-meta">
     <p><span lang="zh">电商广告产品部，广告策略产品实习生</span><span lang="en">E-commerce Ads, ad strategy product intern</span><span class="num">，2025.12–2026.03</span></p>
-    <p class="what"><span lang="zh">我们组通过调价系数决定扶持哪些广告。这一部分包括三项内容：收益的衡量口径、面向低 U 用户的爆品扶持，以及关联品策略。</span><span lang="en">Our team used bid multipliers to decide which ads to boost. This part covers three topics: how gains were measured, hit-product boosting for low-tier users, and the associated-product strategy.</span></p>
+    <p class="what"><span lang="zh">我们组通过对单个商品（SKU 或 SPU）加调价系数来决定扶持哪些广告。这一部分包括三项内容：收益的衡量口径、面向低 U 用户的爆品扶持，以及关联品策略。</span><span lang="en">Our team decided which ads to boost by applying bid multipliers to individual products (SKUs or SPUs). This part covers three topics: how gains were measured, hit-product boosting for low-tier users, and the associated-product strategy.</span></p>
   </div>
 </section>
 
@@ -107,7 +107,7 @@
 <section class="chap" aria-labelledby="h-1">
   <h2 class="chap-h" id="h-1"><span lang="zh">收益的衡量口径</span><span lang="en">How gains were measured</span></h2>
   <div class="chap-b">
-    <p><span lang="zh">快手的电商广告按 eCPM 排序。我们组通过调价系数提高部分广告的排序分，帮助它们赢得竞价。由于广告位数量有限，一条广告被提升，就会有另一条广告被替换下来。</span><span lang="en">Kuaishou ranks e-commerce ads by eCPM. Our team used bid multipliers to raise the ranking scores of selected ads so that they could win the auction. Because the number of ad slots is fixed, every ad that is lifted displaces another one.</span></p>
+    <p><span lang="zh">快手的电商广告按 eCPM 排序。我们组对选定的单个商品（SKU 或 SPU）加调价系数，提高这个商品广告的排序分，帮助它赢得竞价。由于广告位数量有限，一条广告被提升，就会有另一条广告被替换下来。</span><span lang="en">Kuaishou ranks e-commerce ads by eCPM. Our team applied bid multipliers to selected individual products (SKUs or SPUs), raising the ranking score of each product&#39;s ad so that it could win the auction. Because the number of ad slots is fixed, every ad that is lifted displaces another one.</span></p>
     <figure class="fig panel">
       <div class="panel-h"><h3><span lang="zh">排序分的构成</span><span lang="en">How the ranking score is built</span></h3><span><span lang="zh">红色一项由我们组调整</span><span lang="en">red: the term our team adjusts</span></span></div>
       <div class="fx" role="img" data-aria-zh="排序分等于点击率乘转化率乘出价乘一千，再乘调价系数" data-aria-en="Ranking score equals CTR times CVR times bid times 1000, times the multiplier" aria-label="排序分等于点击率乘转化率乘出价乘一千，再乘调价系数">
@@ -191,12 +191,12 @@
         <div class="panel"><div class="panel-h"><h3><span lang="zh">关联组合的 PCOC</span><span lang="en">PCOC of associated pairs</span></h3><span><span lang="zh">预估 ÷ 实际</span><span lang="en">predicted ÷ actual</span></span></div><div class="chart" id="ch-pcoc"></div></div>
         <div class="stages">
           <div class="stage"><b><span lang="zh">模型</span><span lang="en">Model</span></b><div><h4><span lang="zh">将关联关系加入特征</span><span lang="en">Add the association as a feature</span></h4><p><span lang="zh">逐步修正模型的预估。</span><span lang="en">Corrects the predictions over time.</span></p></div></div>
-          <div class="stage on"><b><span lang="zh">策略</span><span lang="en">Strategy</span></b><div><h4><span lang="zh">对组合加调价系数</span><span lang="en">Boost the pairs</span></h4><p><span lang="zh">对这些「用户-类目」组合加系数，在短期内弥补预估偏差。</span><span lang="en">A multiplier on these user–category pairs offsets the underestimate in the short term.</span></p></div></div>
+          <div class="stage on"><b><span lang="zh">策略</span><span lang="en">Strategy</span></b><div><h4><span lang="zh">对组合加调价系数</span><span lang="en">Boost the pairs</span></h4><p><span lang="zh">对命中这些「用户-类目」组合的商品（SPU）加系数，在短期内弥补预估偏差。</span><span lang="en">A multiplier on the products (SPUs) that fall into these user–category pairs offsets the underestimate in the short term.</span></p></div></div>
         </div>
       </div>
       <figcaption class="fig-cap"><span lang="zh">点位于虚线左侧，表示模型低估了该组合的转化。模型侧和策略侧的两条应对路径列在图旁。示意数据。</span><span lang="en">Dots to the left of the dashed line are pairs whose conversion the model underestimates. The two responses, on the model side and the strategy side, are listed beside the chart. Illustrative data.</span></figcaption>
     </figure>
-    <p style="margin-top:32px"><span lang="zh">我们从两方面处理：模型侧将关联关系加入特征，逐步修正预估；策略侧先对这些「用户-类目」组合加调价系数，作为短期补充。最初按最细的四级类目匹配，配出的组合很少，且大多在粗排阶段被过滤，调价系数难以发挥作用。因此匹配粒度上收到三级类目，同时用关联度阈值和 10%–20% 的调价系数控制噪声。</span><span lang="en">We addressed this on two fronts. On the model side, the association was added as a feature to correct the predictions over time. On the strategy side, these user–category pairs received a bid multiplier as a short-term measure. Matching at the finest, fourth category level produced very few pairs, and most were filtered out in pre-ranking, so the multiplier had little to act on. Matching was therefore moved up to the third category level, with an affinity threshold and a 10–20% multiplier to keep noise down.</span></p>
+    <p style="margin-top:32px"><span lang="zh">我们从两方面处理：模型侧将关联关系加入特征，逐步修正预估；策略侧先对命中这些「用户-类目」组合的商品（SPU）加调价系数，作为短期补充；类目只用来决定哪些商品参与扶持，系数仍然加在单个商品上。最初按最细的四级类目匹配，配出的组合很少，且大多在粗排阶段被过滤，调价系数难以发挥作用。因此匹配粒度上收到三级类目，同时用关联度阈值和 10%–20% 的调价系数控制噪声。</span><span lang="en">We addressed this on two fronts. On the model side, the association was added as a feature to correct the predictions over time. On the strategy side, products (SPUs) falling into these user–category pairs received a bid multiplier as a short-term measure; the category only decides which products qualify, and the multiplier is still applied to each product. Matching at the finest, fourth category level produced very few pairs, and most were filtered out in pre-ranking, so the multiplier had little to act on. Matching was therefore moved up to the third category level, with an affinity threshold and a 10–20% multiplier to keep noise down.</span></p>
     <figure class="fig panel">
       <div class="panel-h"><h3><span lang="zh">四级匹配与三级匹配</span><span lang="en">Matching at level 4 and level 3</span></h3><span><span lang="zh">以美妆类目为例</span><span lang="en">beauty categories as an example</span></span></div>
       <div class="seg-row">

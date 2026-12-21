@@ -20,7 +20,7 @@ addEventListener('DOMContentLoaded', () => {
   Auction.init($('auc'));
 
   /* ---------- 1. two ledgers for the flip at α = 1.25 ---------- */
-  const N = [{zh:'A 美妆', en:'A Beauty'}, {zh:'B 零食爆品', en:'B Hit snack'}, {zh:'C 家清', en:'C Cleaning'}, {zh:'D 服饰', en:'D Apparel'}];
+  const N = [{zh:'A 粉底液', en:'A Foundation'}, {zh:'B 坚果礼盒', en:'B Nut gift box'}, {zh:'C 洗衣凝珠', en:'C Laundry pods'}, {zh:'D 羽绒服', en:'D Down jacket'}];
   C.bar($('ch-rank'), {height:230, xLabelH:46, yMax:40, yTicks:4, fmt:f1, yFmt:v => v.toFixed(0), title:{zh:'排序分，B 加了系数 1.25，示意数据', en:'Ranking score with α 1.25 on B, illustrative'},
     data:[{label:N[1], value:37.5, color:'c', note:{zh:'第 1', en:'1st'}}, {label:N[0], value:36.0, color:'n', note:{zh:'第 2', en:'2nd'}}, {label:N[2], value:27.0, color:'n2'}, {label:N[3], value:27.0, color:'n2'}]});
   C.bar($('ch-real'), {height:230, xLabelH:46, yMax:40, yTicks:4, fmt:f1, yFmt:v => v.toFixed(0), title:{zh:'去掉系数后的真实值，示意数据', en:'Real value without α, illustrative'},
