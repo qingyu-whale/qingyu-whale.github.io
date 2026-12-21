@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="../assets/vendor/fonts/hanken/index.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/proj.css">
+<link rel="stylesheet" href="../assets/css/traffic.css">
 <script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js"}}</script>
 <script src="../assets/js/site.js" defer></script>
 <script src="../assets/js/charts.js" defer></script>
@@ -39,7 +40,7 @@
     <div class="phead-text">
       <p class="crumb"><i class="sym" data-sym="funnel"></i><span><span lang="zh">项目 1 / 4</span><span lang="en">Project 1 of 4</span></span></p>
       <h1><span lang="zh">流量诊断 Agent</span><span lang="en">Traffic Diagnosis Agent</span></h1>
-      <p class="sub"><span lang="zh">定位推荐链路中流量受阻的环节，并把排查经验做成诊断工具。</span><span lang="en">Locating where traffic stalls in the recommendation pipeline, and turning that know-how into diagnosis tools.</span></p>
+      <p class="sub"><span lang="zh">把查流量的经验做成一个稳定可复现的诊断 Agent：确定的部分交给代码，模型负责理解和表达。</span><span lang="en">Turning traffic-investigation know-how into a reliable diagnosis agent: code handles what is certain, the model handles understanding and wording.</span></p>
       <p class="info"><span>TikTok Shop</span><span><span lang="zh">推荐产品实习生（诊断 Agent 方向）</span><span lang="en">Recommendation product intern, diagnosis agents</span></span><span class="num">2026.04–2026.08</span><span><span lang="zh">独立负责</span><span lang="en">Owned end to end</span></span></p>
       <p class="muted" style="max-width:30em"><span lang="zh">图中以一条连续一周曝光偏低的带货短视频为例，按推荐链路逐层拆解。</span><span lang="en">The figure breaks down a shoppable short video with a week of low exposure, layer by layer along the recommendation pipeline.</span></p>
     </div>
@@ -78,16 +79,16 @@
   <h2 class="brief-h" id="brief-h"><i class="sym" data-sym="funnel"></i><span lang="zh">一览</span><span lang="en">At a glance</span></h2>
   <dl>
     <div><dt><span lang="zh">我的角色</span><span lang="en">Role</span></dt><dd><span lang="zh">独立负责流量诊断智能化，包括两个产品的设计、数据基建和上线。</span><span lang="en">Sole owner of traffic-diagnosis automation, covering product design, data groundwork and launch for two tools.</span></dd></div>
-    <div><dt><span lang="zh">做了什么</span><span lang="en">What I did</span></dt><dd><span lang="zh">还原推荐漏斗，并用 P0–P3 判定卡点；整理 2,247 条降权与过滤规则的原因库，决定哪些透出给运营；为推荐产研做诊断 CLI，为运营做 Oncall 助手。</span><span lang="en">Rebuilt the recommendation funnel and graded bottlenecks from P0 to P3; turned 2,247 deboost and filter rules into a reason library that decides what ops can see; built a diagnosis CLI for rec engineers and an on-call assistant for ops.</span></dd></div>
+    <div><dt><span lang="zh">做了什么</span><span lang="en">What I did</span></dt><dd><span lang="zh">设计代码与模型分工的诊断架构，按准确率链路逐环补强；把 2,247 条降权与过滤规则翻译成业务语言并决定透出范围；同一套能力做成给推荐产研的 CLI 和给运营的 Oncall 助手。</span><span lang="en">Designed a diagnosis architecture that splits work between code and model, and raised accuracy step by step along the chain; translated 2,247 deboost and filter rules into business language and decided what ops can see; shipped the same engine as a CLI for rec engineers and an on-call assistant for ops.</span></dd></div>
     <div><dt><span lang="zh">结果</span><span lang="en">Results</span></dt><dd class="res"><span lang="zh">事前拦截率 +23.47pp，单均值班工时 0.54h → 0.33h，日均调用 100+。</span><span lang="en">Pre-ticket deflection +23.47pp, on-call time per ticket 0.54h → 0.33h, 100+ daily calls.</span></dd></div>
   </dl>
 </section>
 <!-- ============ 1 problem ============ -->
 <section class="chap" aria-labelledby="h-1">
-  <h2 class="chap-h" id="h-1"><span lang="zh">背景</span><span lang="en">Background</span></h2>
+  <h2 class="chap-h" id="h-1"><span lang="zh">问题</span><span lang="en">The problem</span></h2>
   <div class="chap-b">
     <p class="lead"><span lang="zh">商家和运营经常就视频或直播的流量偏低提交 Oncall，最常见的疑问是内容是否被限流，每周接近一百个。</span><span lang="en">Merchants and ops often file on-call tickets about low traffic on a video or livestream, and the most common question is whether the content is being throttled. There were close to 100 of these tickets a week.</span></p>
-    <p><span lang="zh">排查需要产品、研发和算法共同参与，数据分散在多个平台，结论也比较依赖个人经验，不同的人处理同一个 case，判断可能不一致。另外，排查结论多用推荐策略的术语表达，运营和商家难以直接理解和使用。</span><span lang="en">Each investigation involved product, engineering and algorithm staff, the data sat across several platforms, and the conclusions relied heavily on individual experience, so two people handling the same case could reach different judgments. The conclusions were also usually phrased in recommendation-strategy terms, which ops and merchants found hard to understand and act on.</span></p>
+    <p><span lang="zh">排查要从多个平台取数，结论依赖个人经验，同一个 case 交给不同的人，判断可能不同；结论又多用推荐策略的术语，运营和商家还需要别人转述。我要做的，是把这套排查变成一个稳定、可复现、业务方也能直接用的诊断 Agent。</span><span lang="en">Each investigation pulled data from several platforms and relied on individual experience, so two people could reach different answers on the same case, and the answers were phrased in recommendation-strategy terms that ops and merchants needed someone to translate. My job was to turn this into a diagnosis agent that is stable, reproducible and usable by the business side directly.</span></p>
     <figure class="fig panel">
       <div class="panel-h"><h3><span lang="zh">原有排查流程</span><span lang="en">The previous investigation process</span></h3></div>
       <div class="flow">
@@ -121,63 +122,53 @@
   </div>
 </section>
 
-<!-- ============ 2 funnel ============ -->
+<!-- ============ 2 architecture ============ -->
 <section class="chap" aria-labelledby="h-2">
-  <h2 class="chap-h" id="h-2"><span lang="zh">还原推荐漏斗</span><span lang="en">Rebuilding the funnel</span></h2>
+  <h2 class="chap-h" id="h-2"><span lang="zh">代码与模型的分工</span><span lang="en">Code and model, each where it fits</span></h2>
   <div class="chap-b">
-    <p><span lang="zh">一条内容从被召回到获得曝光，需要依次经过召回、过滤、粗排、精排和混排。诊断时取出这条内容在每一层的数量和通过率，与同类大盘的中位数对比，从而找到损失最集中的环节。</span><span lang="en">On its way from recall to exposure, a piece of content passes through recall, filtering, pre-ranking, ranking and blending in turn. The diagnosis takes the item's count and pass rate at each layer and compares them with the median for similar content, which shows where most of the loss occurs.</span></p>
-    <figure class="fig">
-      <div class="split-73">
-        <div class="panel">
-          <div class="panel-h"><h3><span lang="zh">示例视频的漏斗与大盘对比</span><span lang="en">The example video's funnel against the platform</span></h3><span><span lang="zh">竖线为大盘中位数</span><span lang="en">tick marks the platform median</span></span></div>
-          <div class="chart" id="ch-funnel"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-h"><h3><span lang="zh">曝光缺口的层级来源</span><span lang="en">Sources of the exposure gap by layer</span></h3></div>
-          <div class="chart" id="ch-contrib"></div>
-          <p class="ch-note" style="margin-top:8px"><span lang="zh">各层对缺口的贡献合计为 100%。精排通过率略高于大盘，因此贡献为负。</span><span lang="en">Each layer's contribution to the gap; together they sum to 100%. Ranking performed slightly better than the platform, so its contribution is negative.</span></p>
-        </div>
-      </div>
-      <figcaption class="fig-cap"><span lang="zh">示例视频的曝光比大盘低约六成，其中八成以上的缺口来自粗排。示意数据。</span><span lang="en">The example video's exposure is about 60% below the platform, and more than 80% of the gap comes from pre-ranking. Illustrative data.</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ 3 tree ============ -->
-<section class="chap" id="tree" aria-labelledby="h-3">
-  <h2 class="chap-h" id="h-3"><span lang="zh">排查决策树</span><span lang="en">The decision tree</span></h2>
-  <div class="chap-b">
-    <p><span lang="zh">团队原有视频和直播两张排查白板。我补全了其中缺失的分支，并实现为代码，视频共 38 个判定节点，直播共 40 个。判定按固定顺序进行：先排除口径错误、平台扶持到期等外部原因，再检查内容本身是否违规、是否通过冷启动，最后逐层检查推荐链路。每条 case 最终归入 P0 至 P3 四个等级之一。等级由代码判定，大模型只负责把证据转述为运营能够理解的业务语言。</span><span lang="en">The team had two troubleshooting whiteboards, one for videos and one for livestreams. I filled in the missing branches and implemented them in code, with 38 decision nodes for videos and 40 for livestreams. The checks run in a fixed order: external causes such as a wrong metric or an expired platform boost are ruled out first, then the content itself is checked for violations and for whether it passed cold start, and only then is the pipeline examined layer by layer. Every case is assigned one of four levels, P0 to P3. The level is decided by code, and the model only rewrites the evidence in business language that ops can understand.</span></p>
-    <figure class="fig panel">
-      <div class="panel-h"><h3><span lang="zh">四道判定关口</span><span lang="en">Four checkpoints, in order</span></h3><span><span lang="zh">高亮为示例视频的判定出口</span><span lang="en">highlighted: the exit for the example video</span></span></div>
-      <ol class="gates">
-        <li class="gate"><span class="gate-n">0</span><div><h4><span lang="zh">口径与时间</span><span lang="en">Metric and time window</span></h4><p><span lang="zh">检查所看指标和对比时间段是否正确。</span><span lang="en">Checks that the right metric and date range are being compared.</span></p></div>
-          <div class="exits"><p class="exit"><b><span lang="zh">说明</span><span lang="en">Note</span></b><span lang="zh">口径有误时先纠正口径，不再继续排查</span><span lang="en">If the metric is wrong, it is corrected and the check ends here</span></p></div></li>
-        <li class="gate"><span class="gate-n">1</span><div><h4><span lang="zh">外部因素</span><span lang="en">External causes</span></h4><p><span lang="zh">例如平台扶持到期。</span><span lang="en">For example, an expired platform boost.</span></p></div>
-          <div class="exits"><p class="exit"><b><span lang="zh">说明</span><span lang="en">Note</span></b><span lang="zh">属于外部原因，直接告知运营</span><span lang="en">An external cause, reported to ops directly</span></p></div></li>
-        <li class="gate"><span class="gate-n">2</span><div><h4><span lang="zh">内容本身</span><span lang="en">The content itself</span></h4><p><span lang="zh">检查是否违规、是否通过冷启动。</span><span lang="en">Checks for violations and whether the content passed cold start.</span></p></div>
-          <div class="exits"><p class="exit"><b>P0</b><span lang="zh">违规判罚</span><span lang="en">Violation penalty</span></p><p class="exit"><b>P1</b><span lang="zh">未通过冷启动</span><span lang="en">Did not pass cold start</span></p></div></li>
-        <li class="gate"><span class="gate-n">3</span><div><h4><span lang="zh">链路逐层</span><span lang="en">The pipeline, layer by layer</span></h4><p><span lang="zh">召回、过滤、粗排、精排、混排各层通过率与大盘对比。</span><span lang="en">Pass rates for recall, filtering, pre-ranking, ranking and blending, each compared with the platform.</span></p></div>
-          <div class="exits"><p class="exit hit"><b>P2</b><span lang="zh">链路卡点（示例视频：粗排）</span><span lang="en">Pipeline bottleneck (example video: pre-ranking)</span></p></div></li>
-        <li class="gate end"><span class="gate-n">✓</span><div><h4><span lang="zh">各层均正常</span><span lang="en">All layers normal</span></h4><p><span lang="zh">链路没有异常，原因在于内容相对同类竞争力不足。</span><span lang="en">The pipeline shows no problem; the content is less competitive than similar items.</span></p></div>
-          <div class="exits"><p class="exit"><b>P3</b><span lang="zh">内容竞争力不足</span><span lang="en">Content not competitive enough</span></p></div></li>
+    <p><span lang="zh">流量规则由平台制定，同类问题的排查路径基本一致；查错的代价又很高，一个错误结论可能直接变成一次申诉。所以我把取数、漏斗计算、阈值判断和 P0–P3 判级都放在代码里，按固定的决策树执行；模型只做三件事：理解用户在问什么、选择工具、把证据组织成业务语言。</span><span lang="en">Traffic rules are set by the platform, and similar problems follow nearly the same path. A wrong answer is also costly: it can turn straight into an appeal. So data fetching, funnel maths, threshold checks and P0–P3 grading all live in code and run along a fixed decision tree. The model does three things: understand what is being asked, choose the tool, and put the evidence into business language.</span></p>
+    <p><span lang="zh">决策树来自团队原有的视频和直播排查白板。我补全了缺失的分支并实现为代码：先排除口径错误、扶持到期等外部原因，再检查内容本身，最后逐层检查推荐链路。</span><span lang="en">The tree comes from the team's existing whiteboards for videos and livestreams. I filled in the missing branches and implemented it in code: rule out external causes such as a wrong metric or an expired boost first, then check the content itself, and only then walk the pipeline layer by layer.</span></p>
+    <figure class="fig panel arch" id="tree">
+      <div class="panel-h"><h3><span lang="zh">一次诊断里，谁做什么</span><span lang="en">Who does what in one diagnosis</span></h3><span class="arch-key"><i class="k-m"></i><span lang="zh">模型</span><span lang="en">Model</span><i class="k-c"></i><span lang="zh">代码</span><span lang="en">Code</span></span></div>
+      <ol class="arch-flow">
+        <li class="m"><small><span lang="zh">模型</span><span lang="en">Model</span></small><b><span lang="zh">理解问题</span><span lang="en">Understand the question</span></b><p><span lang="zh">把「是不是被限流了」这类描述，对应到要查的内容和问题类型。</span><span lang="en">Maps a question like “is this throttled?” to the item to check and the type of problem.</span></p></li>
+        <li class="c"><small><span lang="zh">代码</span><span lang="en">Code</span></small><b><span lang="zh">按 ID 路由</span><span lang="en">Route by ID</span></b><p><span lang="zh">根据 ID 前缀确定是视频还是直播，进入对应的诊断流程。</span><span lang="en">Uses the ID prefix to tell a video from a livestream and picks the matching flow.</span></p></li>
+        <li class="c"><small><span lang="zh">代码 · CLI</span><span lang="en">Code · CLI</span></small><b><span lang="zh">取数与计算</span><span lang="en">Fetch and compute</span></b><p><span lang="zh">拉取链路各层数据，计算通过率和相对大盘的差距。</span><span lang="en">Pulls each layer's data and computes pass rates and the gap to the platform.</span></p></li>
+        <li class="c"><small><span lang="zh">代码</span><span lang="en">Code</span></small><b><span lang="zh">决策树判级</span><span lang="en">Grade with the tree</span></b><p><span lang="zh">按四道关口依次判定，输出 P0–P3 和对应证据。</span><span lang="en">Runs the four checkpoints in order and returns P0–P3 with its evidence.</span></p>
+          <div class="nodes mini" aria-hidden="true"><div><span lang="zh">视频</span><span lang="en">Video</span><i id="nodes-v"></i></div><div><span lang="zh">直播</span><span lang="en">Live</span><i id="nodes-l"></i></div></div></li>
+        <li class="m"><small><span lang="zh">模型</span><span lang="en">Model</span></small><b><span lang="zh">组织表达</span><span lang="en">Write the answer</span></b><p><span lang="zh">把证据转述成运营能执行的建议；证据不够时，写明还缺什么。</span><span lang="en">Turns the evidence into steps ops can take; if evidence is missing, says what is missing.</span></p></li>
       </ol>
-    </figure>
-    <figure class="fig">
-      <div class="nodes" aria-hidden="true">
-        <div><span lang="zh">视频</span><span lang="en">Video</span><i id="nodes-v"></i></div>
-        <div><span lang="zh">直播</span><span lang="en">Live</span><i id="nodes-l"></i></div>
+      <div class="arch-gates">
+        <span class="g-k"><span lang="zh">四道关口</span><span lang="en">Four checkpoints</span></span>
+        <span class="g"><span lang="zh">口径与时间</span><span lang="en">Metric and time</span></span><span class="g"><span lang="zh">外部因素</span><span lang="en">External causes</span></span>
+        <span class="g"><span lang="zh">内容本身</span><span lang="en">The content</span> <em>P0</em> <em>P1</em></span><span class="g"><span lang="zh">链路逐层</span><span lang="en">Pipeline layers</span> <em class="hit">P2</em></span><span class="g"><span lang="zh">各层正常</span><span lang="en">All normal</span> <em>P3</em></span>
       </div>
-      <figcaption class="fig-cap"><span lang="zh">每个圆点代表一个判定节点：视频 38 个，直播 40 个。</span><span lang="en">Each dot is one decision node: 38 for videos and 40 for livestreams.</span></figcaption>
+      <figcaption class="fig-cap"><span lang="zh">圆点为决策树的判定节点：视频 38 个，直播 40 个。示例视频在「链路逐层」一关判为 P2。</span><span lang="en">Dots are the tree's decision nodes: 38 for videos, 40 for livestreams. The example video exits at the pipeline check as P2.</span></figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ============ 4 reasons ============ -->
-<section class="chap" aria-labelledby="h-4">
-  <h2 class="chap-h" id="h-4"><span lang="zh">原因库与透出范围</span><span lang="en">The reason library</span></h2>
+<!-- ============ 3 accuracy ============ -->
+<section class="chap" aria-labelledby="h-3">
+  <h2 class="chap-h" id="h-3"><span lang="zh">把准确率做上去</span><span lang="en">Getting accuracy up</span></h2>
   <div class="chap-b">
-    <p><span lang="zh">漏斗中被过滤的内容，对应 2,247 条降权和过滤规则。其中许多规则的名称和说明较为抽象，我逐条查阅策略的上线文档，整理出释义，并抽样核对。原因库按三类整理：违规判罚、商家可改进项和平台流控。前两类向运营透出；平台流控类规则商家无法干预，对外展示容易引发不必要的申诉，因此不向运营透出。每次 Oncall 结束后，发现的释义错误会回写到知识库，原因库在使用中持续修正。</span><span lang="en">Content filtered out of the funnel maps to 2,247 deboost and filter rules. Many of them had abstract names and descriptions, so I went through the launch document for each strategy, wrote an explanation for every rule and spot-checked the results. The reason library is organized into three groups: violation penalties, items the merchant can improve, and platform traffic controls. The first two are shown to ops. Merchants cannot act on platform controls, and showing them tends to cause unnecessary appeals, so they are not shown. After each on-call ticket, any explanation found to be wrong is written back to the knowledge base, so the library is corrected continuously as it is used.</span></p>
+    <p><span lang="zh">一次诊断要连续做对五件事：选对流程、填对参数、工具调用成功、读对返回结果、在该停的时候停下。端到端准确率近似是这五项相乘，任何一环偏低，整体都会被拉低。对应的做法也是一环一环补：</span><span lang="en">A diagnosis has to get five things right in a row: pick the right flow, pass the right parameters, have the tool call succeed, read the result correctly, and stop at the right point. End-to-end accuracy is roughly these five multiplied, so any weak step drags the whole down. The fixes go step by step:</span></p>
+    <figure class="fig panel acc" id="acc">
+      <div class="panel-h"><h3><span lang="zh">端到端准确率 ≈ 五个环节相乘</span><span lang="en">End-to-end accuracy ≈ five steps multiplied</span></h3><span><span lang="zh">点选下方的做法，看结果怎么变</span><span lang="en">Turn the measures below on and off</span></span></div>
+      <div class="acc-chain" role="img" data-aria-zh="五个环节的准确率相乘，示意数据" data-aria-en="Five step accuracies multiplied, illustrative data" aria-label="五个环节的准确率相乘，示意数据"></div>
+      <p class="acc-eq" aria-live="polite"></p>
+      <div class="acc-fixes"></div>
+      <figcaption class="fig-cap"><span lang="zh">各环节数值为示意，用来说明乘法关系：任何一环偏低，端到端结果都会被拉低。</span><span lang="en">The step values are illustrative. They show the multiplication: any weak step pulls the end-to-end result down.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 4 knowledge ============ -->
+<section class="chap" aria-labelledby="h-4">
+  <h2 class="chap-h" id="h-4"><span lang="zh">把内部字段翻译成业务语言</span><span lang="en">Translating internal fields into business language</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">漏斗里被过滤的内容，对应 2,247 条降权和过滤规则。很多规则的名称和说明比较抽象，我逐条对照策略的上线文档整理出释义，再抽样核对。原因库按三类组织：违规判罚、商家可改进项和平台流控。前两类向运营透出；平台流控商家无法干预，透出只会带来申诉，所以不透出。</span><span lang="en">Content filtered out of the funnel maps to 2,247 deboost and filter rules. Many had abstract names, so I went through each strategy's launch document, wrote an explanation per rule and spot-checked them. The library has three groups: violation penalties, items the merchant can improve, and platform traffic controls. The first two are shown to ops; merchants cannot act on platform controls, and showing them only invites appeals, so they stay hidden.</span></p>
+    <p><span lang="zh">释义不必一次做到完美：查 case 时运营需要的是方向和该找谁，原因库也需要长期维护。所以每次 Oncall 结束后，发现的释义错误会回写到知识库，原因库在使用中持续变准。</span><span lang="en">The explanations did not need to be perfect on day one: when checking a case, ops need the direction and who to go to, and the library is a long-term asset anyway. After every on-call ticket, any wrong explanation is written back to the knowledge base, so the library gets more accurate as it is used.</span></p>
     <figure class="fig">
       <div class="trio">
         <div class="tcard">
@@ -201,11 +192,49 @@
   </div>
 </section>
 
-<!-- ============ 5 products ============ -->
+<!-- ============ 5 evidence ============ -->
 <section class="chap" aria-labelledby="h-5">
-  <h2 class="chap-h" id="h-5"><span lang="zh">两个产品</span><span lang="en">Two products</span></h2>
+  <h2 class="chap-h" id="h-5"><span lang="zh">证据够了才下结论</span><span lang="en">Conclusions only with evidence</span></h2>
   <div class="chap-b">
-    <p><span lang="zh">面向推荐产品和算法团队的是一个 CLI。在终端输入视频或直播间 ID，即可拉取这条内容在整条链路上的数据，并给出卡点所在的层级。CLI 上沉淀了三个分析模板：视频全景、高爆低转和 AIGC 视频冷启动。</span><span lang="en">For the recommendation product and algorithm teams, I built a CLI. Given a video or livestream ID, it pulls the item's data across the whole pipeline and reports the layer where it stalls. It also includes three analysis templates: video overview, high exposure with low conversion, and AIGC video cold start.</span></p>
+    <p><span lang="zh">每个结论都绑定工具返回的证据。下面是一个例子：一条带货短视频连续一周曝光偏低，商家认为被限流。把它在每一层的通过率和同类大盘的中位数对比，八成以上的曝光缺口来自粗排；过滤部分没有命中违规判罚。结论是没有被限流，卡在粗排，不需要申诉。</span><span lang="en">Every conclusion is tied to evidence returned by a tool. An example: a shoppable short video has had low exposure for a week, and the merchant believes it is throttled. Comparing each layer's pass rate with the median for similar content shows that over 80% of the exposure gap comes from pre-ranking, and nothing filtered was a violation penalty. The conclusion: not throttled, stuck at pre-ranking, no appeal needed.</span></p>
+    <figure class="fig">
+      <div class="split-73">
+        <div class="panel">
+          <div class="panel-h"><h3><span lang="zh">示例视频的漏斗与大盘对比</span><span lang="en">The example video's funnel against the platform</span></h3><span><span lang="zh">竖线为大盘中位数</span><span lang="en">tick marks the platform median</span></span></div>
+          <div class="chart" id="ch-funnel"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><h3><span lang="zh">曝光缺口的层级来源</span><span lang="en">Sources of the exposure gap by layer</span></h3></div>
+          <div class="chart" id="ch-contrib"></div>
+          <p class="ch-note" style="margin-top:8px"><span lang="zh">各层对缺口的贡献合计为 100%。精排通过率略高于大盘，因此贡献为负。</span><span lang="en">Each layer's contribution to the gap; together they sum to 100%. Ranking performed slightly better than the platform, so its contribution is negative.</span></p>
+        </div>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">示例视频的曝光比大盘低约六成，其中八成以上的缺口来自粗排。示意数据。</span><span lang="en">The example video's exposure is about 60% below the platform, and more than 80% of the gap comes from pre-ranking. Illustrative data.</span></figcaption>
+    </figure>
+    <p style="margin-top:32px"><span lang="zh">实际使用中，有一部分判定节点依赖的大盘数据拿不到。这时诊断不硬下结论：</span><span lang="en">In practice, some of the tree's checks depend on platform baselines that are not always available. In that case the diagnosis does not force a verdict:</span></p>
+    <figure class="fig panel miss">
+      <div class="miss-grid">
+        <div class="chart" id="ch-c2" aria-hidden="true"></div>
+        <div>
+          <h3><span lang="zh">拿不到大盘时</span><span lang="en">When the baseline is missing</span></h3>
+          <ul class="miss-list">
+            <li><span lang="zh">结论里写明「无法与大盘对比」，不估一个基准凑数。</span><span lang="en">The conclusion says “no baseline comparison”; no estimated baseline is filled in.</span></li>
+            <li><span lang="zh">改看这条内容自身的漏斗，找通过率最低的一层。</span><span lang="en">It looks at the item's own funnel instead and finds the layer with the lowest pass rate.</span></li>
+            <li><span lang="zh">按通过率比较，不按流失条数：第一层基数最大，流失条数天然最多。</span><span lang="en">It compares pass rates, not items lost: the first layer is the largest, so it always loses the most items.</span></li>
+            <li><span lang="zh">缺哪项数据、影响哪条判断，一并写进结论，作为数据需求回流。</span><span lang="en">Which data is missing and which judgment it affects goes into the conclusion and back to the data team as a request.</span></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 6 products ============ -->
+<section class="chap" aria-labelledby="h-6">
+  <h2 class="chap-h" id="h-6"><span lang="zh">一套能力，两个入口</span><span lang="en">One engine, two front doors</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">推荐产研和运营要的东西不一样：前者要严谨、可复现，能看到每一层数据；后者要听得懂的结论和能执行的动作。所以底层共用同一套取数和判定，前面做成两个产品。</span><span lang="en">Rec engineers and ops want different things. Engineers want rigour, reproducibility and every layer's data; ops want a conclusion they understand and an action they can take. So both share the same fetching and grading underneath, with two products on top.</span></p>
+    <p><span lang="zh">给推荐产研的是 CLI：输入视频或直播间 ID，拉取整条链路的数据并给出卡点层级。趋势图在数据平台上已经有，CLI 只输出判定和证据；上面还沉淀了视频全景、高爆低转和 AIGC 视频冷启动三个分析模板。</span><span lang="en">For engineers it is a CLI: given a video or livestream ID, it pulls the whole pipeline and reports where the item stalls. Trend charts already exist on the data platform, so the CLI outputs only the verdict and its evidence. It also carries three analysis templates: video overview, high exposure with low conversion, and AIGC cold start.</span></p>
     <figure class="fig">
       <div class="win term">
         <div class="win-bar"><i></i><i></i><i></i><span>diagnose — zsh</span></div>
@@ -231,8 +260,7 @@ exposure       1,784   68.0%    70.0%      0.97</span>
       </div>
       <figcaption class="fig-cap"><span lang="zh">CLI 的一次输出示例，界面按真实结构重绘，ID 和数据均为示意。</span><span lang="en">A sample CLI run, redrawn from the real layout; the ID and figures are illustrative.</span></figcaption>
     </figure>
-
-    <p style="margin-top:40px"><span lang="zh">面向运营的是 Oncall 助手，分为事前、事中、事后三个阶段：事前判断问题类型，引导用户自查；事中接入过滤规则数据，用业务语言给出结论；事后总结群聊记录并写入知识库。</span><span lang="en">For ops, there is an on-call assistant that works in three stages. Before a ticket, it classifies the problem and guides users through self-checks. During the ticket, it reads the filter-rule data and gives a conclusion in business language. Afterwards, it summarizes the group chat and records it in the knowledge base.</span></p>
+    <p style="margin-top:40px"><span lang="zh">给运营的是 Oncall 助手，分三个阶段：事前判断问题类型，引导用户先自查常见原因；事中读取过滤规则数据，用业务语言给出结论；事后总结群聊记录，回写知识库。</span><span lang="en">For ops it is an on-call assistant in three stages. Before a ticket it classifies the problem and walks users through common self-checks. During the ticket it reads the filter-rule data and answers in business language. Afterwards it summarizes the chat and writes back to the knowledge base.</span></p>
     <figure class="fig">
       <div class="split-73">
         <div class="win chat">
@@ -255,24 +283,6 @@ exposure       1,784   68.0%    70.0%      0.97</span>
   </div>
 </section>
 
-<!-- ============ 6 trade-offs ============ -->
-<section class="chap" aria-labelledby="h-6">
-  <h2 class="chap-h" id="h-6"><span lang="zh">设计取舍</span><span lang="en">Design trade-offs</span></h2>
-  <div class="chap-b">
-    <div class="choices">
-      <div class="choice"><div class="chart" id="ch-c1" aria-hidden="true"></div>
-        <h3><span lang="zh">使用固定决策树，不由模型自主排查</span><span lang="en">A fixed decision tree rather than open-ended model investigation</span></h3>
-        <p><span lang="zh">流量规则由平台制定，同类问题的排查路径基本一致；同时，一次错误结论就可能引发申诉，因此判定过程需要稳定、可复现。</span><span lang="en">Traffic rules are set by the platform, and similar problems follow nearly the same investigation path. A single wrong conclusion can also lead to an appeal, so the judgment needs to be stable and reproducible.</span></p></div>
-      <div class="choice"><div class="chart" id="ch-c2" aria-hidden="true"></div>
-        <h3><span lang="zh">缺少大盘数据时的处理</span><span lang="en">Handling a missing baseline</span></h3>
-        <p><span lang="zh">无法获取大盘数据时，结论中注明无法与大盘对比，并改为找出这条内容自身漏斗中通过率最低的一层；比较依据是通过率，而不是流失的条数。</span><span lang="en">When platform data is unavailable, the conclusion states that no baseline comparison is possible and instead identifies the layer with the lowest pass rate in the item's own funnel. The comparison uses pass rates rather than the number of items lost.</span></p></div>
-      <div class="choice"><div class="chart" id="ch-c3" aria-hidden="true"></div>
-        <h3><span lang="zh">不在终端中绘制趋势图</span><span lang="en">No trend charts in the terminal</span></h3>
-        <p><span lang="zh">数据平台已经提供趋势图，CLI 只输出判定结论和对应证据，避免重复建设。</span><span lang="en">The data platform already provides trend charts, so the CLI outputs only the verdict and its supporting evidence to avoid duplicated work.</span></p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 7 results ============ -->
 <section class="chap" aria-labelledby="h-7">
   <h2 class="chap-h" id="h-7"><span lang="zh">结果</span><span lang="en">Results</span></h2>
@@ -289,11 +299,12 @@ exposure       1,784   68.0%    70.0%      0.97</span>
   </div>
 </section>
 
-<!-- ============ 8 looking back ============ -->
+<!-- ============ 8 from cases to strategy ============ -->
 <section class="chap" aria-labelledby="h-8">
-  <h2 class="chap-h" id="h-8"><span lang="zh">复盘</span><span lang="en">Retrospective</span></h2>
+  <h2 class="chap-h" id="h-8"><span lang="zh">从单条 case 到策略问题</span><span lang="en">From single cases to a strategy question</span></h2>
   <div class="chap-b">
-    <p><span lang="zh">单条 case 积累到一定数量后，共性问题开始显现。以「高爆低转」为例，单独看一条容易被当作异常，但批量分析一千条视频后可以看到，曝光越大、触达人群越宽，转化率随之下降是常态；更值得关注的是高转化内容的供给是否充足。这也是后来把批量分析做成模板的原因。</span><span lang="en">As single cases accumulated, common patterns became visible. High exposure with low conversion is one example: a single case can look like an anomaly, but across a thousand videos it is clear that conversion normally falls as exposure grows and the audience widens. The more useful question is whether there is enough supply of high-converting content, which is why batch analysis was later turned into a template.</span></p>
+    <p><span lang="zh">工具跑起来之后，可以批量看 case 了。以「高爆低转」为例：单看一条像是异常，批量看一千条视频后发现，曝光越大、触达人群越宽，转化率随之下降是常态。值得关注的是高转化内容的供给够不够，而不是去压高曝光的内容。</span><span lang="en">Once the tool was running, cases could be read in bulk. Take high exposure with low conversion: one case looks like an anomaly, but across a thousand videos, conversion normally falls as exposure grows and the audience widens. The question worth asking is whether there is enough high-converting supply, not how to push down high-exposure content.</span></p>
+    <p><span lang="zh">低转化再分两种来源处理：一种是受众错配，商品卡被推给了没有购买意图的人；另一种是商品本身吸引力不足。前者看分发，后者看品类基线、价格和商详。这套批量分析后来也做成了 CLI 上的模板。</span><span lang="en">Low conversion is then split by source. One is audience mismatch, where the product card reaches people with no purchase intent; the other is a product that is simply less attractive. The first is a distribution question; the second goes to category baselines, price and the product page. This batch analysis later became one of the CLI templates.</span></p>
     <figure class="fig panel">
       <div class="panel-h"><h3><span lang="zh">一千条视频的曝光与转化率</span><span lang="en">Exposure and conversion across 1,000 videos</span></h3><span><span lang="zh">彩色点为曝光高且转化率高的少数视频</span><span lang="en">coloured: the few with both high exposure and high conversion</span></span></div>
       <div class="chart" id="ch-scatter"></div>
@@ -328,29 +339,14 @@ addEventListener('DOMContentLoaded', () => {
   document.getElementById('nodes-v').innerHTML = '<b></b>'.repeat(38);
   document.getElementById('nodes-l').innerHTML = '<b></b>'.repeat(40);
 
-  // trade-off sketches
+  // sketch for the missing-baseline case
   const {txt} = Charts;
-  Charts.svg(document.getElementById('ch-c1'), (w, P) => { // a fixed path through a tree
-    const H = 110, xs = [.08, .36, .64, .92].map(k => k*w), ys = [[55], [28, 82], [14, 42, 68, 96], [20, 55, 90]];
-    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true">`;
-    const path = [[0,0],[1,1],[2,2],[3,1]];
-    for (let c = 0; c < 3; c++) ys[c].forEach((y, i) => ys[c+1].forEach((y2, j) => { const on = path[c][1] === i && path[c+1][1] === j;
-      s += `<line x1="${xs[c]}" y1="${y}" x2="${xs[c+1]}" y2="${y2}" stroke="${on ? P.c : P.n2}" stroke-width="${on ? 2.4 : 1}"/>`; }));
-    ys.forEach((col, c) => col.forEach((y, i) => { const on = path[c][1] === i; s += `<circle cx="${xs[c]}" cy="${y}" r="${on ? 6 : 4.5}" fill="${on ? P.c : P.paper}" stroke="${on ? P.c : P.ink3}" stroke-width="1.4"/>`; }));
-    return s + '</svg>'; });
   Charts.svg(document.getElementById('ch-c2'), (w, P) => { // own funnel: steepest pass-rate drop
     const H = 110, pr = [100, 41, 2, 32, 68], bw = (w - 20)/5 - 10;
     let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true">`;
     pr.forEach((v, i) => { const x = 10 + i*((w - 20)/5), h = 74*v/100, hit = i === 2;
       s += `<rect x="${x}" y="${84 - h}" width="${bw}" height="${Math.max(h, 2)}" fill="${hit ? P.c : P.n2}"/>` + txt(x + bw/2, 102, i ? v + '%' : '—', {anchor:'middle', size:12, fill:hit ? P.cInk : P.ink3, weight:hit ? 600 : null}); });
     s += `<line x1="6" x2="${w - 6}" y1="26" y2="26" stroke="${P.ink3}" stroke-dasharray="4 4"/>` + txt(w - 6, 20, Site.t({zh:'大盘：无数据', en:'baseline: unavailable'}), {anchor:'end', size:12, fill:P.ink3});
-    return s + '</svg>'; });
-  Charts.svg(document.getElementById('ch-c3'), (w, P) => { // the chart is crossed out, the verdict stays
-    const H = 110; let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true">`;
-    s += `<rect x="0.5" y="0.5" width="${w - 1}" height="${H - 1}" fill="#101820"/>`;
-    s += `<path d="M14 66 L${w*.25} 52 L${w*.4} 60 L${w*.55} 34 L${w*.7} 44 L${w*.86} 24" fill="none" stroke="#56626E" stroke-width="2"/>`;
-    s += `<line x1="10" y1="76" x2="${w*.9}" y2="16" stroke="${P.c}" stroke-width="2"/><line x1="10" y1="16" x2="${w*.9}" y2="76" stroke="${P.c}" stroke-width="2"/>`;
-    s += txt(14, 98, Site.t({zh:'P2 卡在粗排', en:'P2 stuck at pre-ranking'}), {size:13, fill:'#F2B24A', weight:600});
     return s + '</svg>'; });
 
   Charts.kpis(document.getElementById('kpis'), [
@@ -387,6 +383,7 @@ import {initFunnel} from '../assets/js/funnel3d.js';
 const go = () => initFunnel(document.getElementById('funnel'), {layers:window.FUNNEL, stuck:2});
 if (window.FUNNEL) go(); else addEventListener('DOMContentLoaded', go);
 </script>
+<script src="../assets/js/traffic.js" defer></script>
 <script src="../assets/js/toc.js" defer></script>
 </body>
 </html>
