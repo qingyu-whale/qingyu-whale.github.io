@@ -136,7 +136,7 @@ function initContact(){
     (copyable ? `<button type="button" class="cpop-copy" data-copy="${copyVal}">${B('复制', 'Copy')}</button>` : '') + '</div>';
   pop.innerHTML = row(B('邮箱', 'Email'), 'mailto:whalewqy@163.com', 'whalewqy@163.com', 'whalewqy@163.com') +
     row(B('手机', 'Phone'), 'tel:+86' + PHONE.join(''), PHONE.join(' '), PHONE.join('')) +
-    `<p class="cpop-note">${B('可立即到岗，每周 5 天', 'Available immediately, 5 days a week')}</p>` +
+    `<p class="cpop-note">${B('方向：搜广推策略 · AI、Agent、评测产品', 'Looking for: ads &amp; recommendation strategy · AI, agent and evaluation products')}</p>` +
     `<p class="cpop-done" role="status" aria-live="polite"></p>` +
     `<button type="button" class="cpop-x" data-aria-zh="关闭" data-aria-en="Close" aria-label="关闭"><i aria-hidden="true"></i></button>`;
   body.appendChild(pop);
@@ -222,6 +222,61 @@ window.Site = {lang, t, B, setLang, onLang, reduceMotion, hasWebGL, PROJECTS, hr
     // safety net: anything the observer missed shows once it is on screen
     const sweep = () => els.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
     addEventListener('scroll', () => requestAnimationFrame(sweep), {passive:true}); setTimeout(sweep, 1500);
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+})();
+
+/* ---------- small motions across the site (all skipped under reduced motion) ---------- */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const page = document.body.dataset.page || '';
+  const go = () => {
+    /* nav: slides away while reading down, comes back on the way up; project pages get a reading-progress line */
+    const nav = document.querySelector('.nav');
+    if (nav){
+      let lastY = scrollY, bar = null;
+      if (!/^(|index|about)$/.test(page)){ bar = document.createElement('i'); bar.className = 'read-bar'; nav.appendChild(bar); }
+      addEventListener('scroll', () => requestAnimationFrame(() => {
+        const y = scrollY, open = document.querySelector('.cpop:not([hidden]), [aria-expanded="true"]');
+        nav.classList.toggle('tuck', y > 320 && y > lastY + 4 && !open);
+        if (y < lastY - 4 || y < 320) nav.classList.remove('tuck');
+        lastY = y;
+        if (bar){ const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, y/h) : 0})`; }
+      }), {passive:true});
+    }
+
+    /* key figures count up the first time they are seen */
+    const pat = /^([+\-−]?)(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(.*)$/;
+    const figs = [...document.querySelectorAll('.nstrip b, .kpi b, .pcard-nums b')].filter(b => !b.children.length && pat.test(b.textContent.trim()) && !/→/.test(b.textContent));
+    const run = b => {
+      const [, sign, num, tail] = b.textContent.trim().match(pat), comma = num.includes(','), to = parseFloat(num.replace(/,/g, '')), dec = (num.split('.')[1] || '').length;
+      const t0 = performance.now(), D = 1000;
+      (function step(now){
+        const p = Math.min(1, (now - t0)/D), v = to*(1 - Math.pow(1 - p, 3));
+        let s = v.toFixed(dec); if (comma) s = Number(s).toLocaleString('en-US');
+        b.textContent = sign + s + tail; if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    };
+    const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ run(e.target); fio.unobserve(e.target); } }), {threshold:.6});
+    figs.forEach(b => fio.observe(b));
+
+    /* home: the photo card leans toward the pointer; the greeting writes itself in */
+    if (page === 'index' || page === ''){
+      const ph = document.querySelector('.intro-photo');
+      if (ph){
+        const box = ph.closest('.intro') || ph;
+        box.addEventListener('pointermove', e => {
+          const r = ph.getBoundingClientRect(), x = (e.clientX - (r.left + r.width/2))/innerWidth, y = (e.clientY - (r.top + r.height/2))/innerHeight;
+          ph.style.setProperty('--ry', (x*10).toFixed(2) + 'deg'); ph.style.setProperty('--rx', (-y*8).toFixed(2) + 'deg');
+        });
+        box.addEventListener('pointerleave', () => { ph.style.removeProperty('--rx'); ph.style.removeProperty('--ry'); });
+      }
+      const h1 = document.querySelector('.intro h1');
+      if (h1) h1.querySelectorAll('span[lang]').forEach(sp => {
+        const chars = [...sp.textContent]; sp.textContent = '';
+        chars.forEach((ch, i) => { const c = document.createElement('span'); c.className = 'ch'; c.style.animationDelay = (120 + i*45) + 'ms'; c.textContent = ch; sp.appendChild(c); });
+      });
+    }
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
 })();

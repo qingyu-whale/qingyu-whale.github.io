@@ -725,3 +725,56 @@ a.map-lab:hover .cl-n{text-decoration:underline;text-underline-offset:3px}
 .rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rise.in{opacity:1;transform:none}
 @media print{.rise{opacity:1;transform:none}}
+
+/* ---------- motion layer ---------- */
+/* page-to-page: a short cross-fade with a small lift (Chrome, Edge, Safari 18+) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .22s ease both}
+::view-transition-new(root){animation:vt-in .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+
+/* nav tucks away while reading down */
+.nav{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav.tuck{transform:translateY(-100%)}
+.read-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--c,var(--ink));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* home greeting and photo */
+.intro h1 .ch{display:inline-block;animation:ch-in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ch-in{from{opacity:0;transform:translateY(.35em) rotate(4deg)}}
+.intro-photo{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:color .25s,transform .25s,box-shadow .25s}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(21,32,43,.6)}
+.btn-line::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn-line:hover{color:var(--paper);background:transparent}
+.btn-line:hover::before{transform:scaleX(1)}
+
+/* links inside prose: the underline draws in */
+.chap-b p a,.tl-note a,.sec-head p a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .35s}
+.chap-b p a:hover,.tl-note a:hover,.sec-head p a:hover{background-size:0 1px;background-position:100% 100%}
+
+/* project cards on the home page lift a little */
+.pcard{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover{transform:translateY(-4px)}
+.pcard:hover .pviz{box-shadow:0 24px 40px -30px rgba(21,32,43,.55)}
+.pviz{transition:box-shadow .35s}
+
+/* pager: the symbol turns, the row slides */
+.pager a{transition:background .3s,padding .3s}
+.pager a .sym{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pager a:hover .sym{transform:rotate(-12deg) scale(1.12)}
+.pager a.prev:hover{padding-left:10px}
+.pager a.next:hover{padding-right:10px}
+
+/* charts: bars rise the first time their figure scrolls in */
+.rise.in .chart svg rect{transform-box:fill-box;transform-origin:50% 100%;animation:bar-up .8s cubic-bezier(.2,.8,.2,1) both}
+.rise.in .chart svg rect:nth-of-type(2n){animation-delay:.06s}
+.rise.in .chart svg rect:nth-of-type(3n){animation-delay:.12s}
+@keyframes bar-up{from{transform:scaleY(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  .nav.tuck{transform:none}
+}
