@@ -1,0 +1,117 @@
+/* =====================================================================
+   apprentice.css — only for projects/apprenticebench.html
+   hero cube matrix (.mx), task icons (.jobs), learning paths (.paths),
+   subtraction rows (.eqs).  Everything else comes from site.css.
+   ===================================================================== */
+
+/* ---------- hero: 6 × 5 cube matrix ---------- */
+.mx{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;height:100%;min-height:620px;gap:10px}
+.mx-box{position:relative;min-height:470px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.mx-box.dragging{cursor:grabbing}
+.mx-stage{position:absolute;inset:0}
+.mx-stage canvas,.mx-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.mx-cols,.mx-rows{position:absolute;inset:0;pointer-events:none;list-style:none}
+.mx-col{position:absolute;left:0;top:0;text-align:center;font-size:13px;line-height:1.25;color:var(--ink-2);font-weight:600}
+.mx-col .s{display:none}
+.mx-rows li{position:absolute;left:0;top:0;display:flex;justify-content:flex-end}
+.mx-row{pointer-events:auto;min-height:44px;padding:4px 10px;text-align:right;font-size:15px;line-height:1.25;color:var(--ink-2);border-right:2px solid var(--rule);transition:background .2s,border-color .2s,color .2s}
+.mx-row.full{color:var(--c-ink);font-weight:600}
+.mx-row.is-hot{background:rgba(255,255,255,.75);border-right-color:var(--ink);color:var(--ink)}
+.mx-row.is-sel{border-right-color:var(--c);color:var(--c-ink);font-weight:600;background:var(--c-tint)}
+.mx-read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:center;padding:12px 16px;border:1px solid var(--c);background:var(--c-tint);min-height:92px}
+.mx-read-l{padding-right:20px;border-right:1px solid var(--c);min-width:7.5em}
+.mx-tag{font-size:13px;color:var(--c-ink);font-weight:600}
+.mx-name{font-family:var(--serif);font-size:25px;line-height:1.2}
+.mx-q{font-size:16px;line-height:1.5;color:var(--ink);font-weight:600}
+.mx-how{font-size:14px;line-height:1.55;color:var(--ink-2);margin-top:2px}
+.mx-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.mx-legend .lgi{display:inline-flex;align-items:center;gap:7px}
+.mx-legend .lg{display:inline-block;width:14px;height:14px;flex:none}
+.mx-legend .lg.on{background:var(--c)}
+.mx-legend .lg.off{border:1.2px solid var(--neutral);background:rgba(255,255,255,.6)}
+.mx-legend .lg.half{border:1.2px solid var(--c);background:rgba(34,71,194,.25)}
+.mx-hint{font-size:13px;line-height:1.5;color:var(--ink-3);margin-top:-4px}
+.mx.is-static .mx-hint-drag{display:none}
+.nw{white-space:nowrap}
+.eq-r{text-wrap:balance}
+
+/* ---------- five kinds of work ---------- */
+.jobs{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.jobs li{display:grid;justify-items:center;gap:8px;padding:16px 10px 14px;border:1px solid var(--rule);background:var(--paper-3);font-size:15px;line-height:1.35;text-align:center;color:var(--ink)}
+.jobs svg{width:100%;max-width:130px;height:auto}
+.jobs .pg{fill:#fff;stroke:var(--ink-3);stroke-width:1.4}
+.jobs .pg.back{fill:var(--paper-2)}
+.jobs .ink{fill:var(--ink-2)}
+.jobs .ln rect{fill:var(--neutral-2)}
+.jobs .ln .box,.jobs .box{fill:#fff;stroke:var(--neutral);stroke-width:1.2}
+.jobs .hi{fill:var(--c);stroke:var(--c)}
+.jobs .bar{fill:var(--neutral-2)}
+.jobs .bar.hi{fill:var(--c)}
+.jobs .tick{fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.jobs .stroke{fill:none;stroke:var(--ink-3);stroke-width:1.6;stroke-linecap:round}
+.jobs .stroke.hi{stroke:var(--c);stroke-width:2.4;fill:none}
+
+/* ---------- three ways to learn ---------- */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.path{border:1px solid var(--rule);background:var(--paper-3);padding:18px 18px 18px;display:grid;gap:6px;align-content:start}
+.path svg{width:100%;height:auto;margin-bottom:8px}
+.path .docs rect{fill:#fff;stroke:var(--ink-3);stroke-width:1.3}
+.path .ln rect{fill:var(--neutral-2)}
+.path .hi,.path .hi rect{fill:var(--c)}
+.path .old{fill:var(--neutral)}
+.path .bad{fill:none;stroke:var(--down);stroke-width:2.2;stroke-linecap:round}
+.path .brace{fill:none;stroke:var(--c);stroke-width:1.8}
+.path .arrow{fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.path .rule{fill:var(--ink)}
+.path-k{font-size:13px;font-weight:700;color:var(--c-on);background:var(--c);justify-self:start;padding:1px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
+.path h3{font-size:20px;line-height:1.35}
+
+/* ---------- subtractions ---------- */
+.eqs{display:grid;gap:0}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.15fr);align-items:center;gap:10px;padding:14px 0;border-top:1px solid var(--rule-2)}
+.eq:first-child{border-top:0;padding-top:4px}
+.eq-g{display:grid;gap:6px}
+.eq-n{font-size:15px;font-weight:600;color:var(--ink)}
+.eq-c{display:flex;gap:6px}
+.eq-c i{width:22px;height:22px;border:1.3px solid var(--neutral);background:#fff}
+.eq-c i.c1{background:var(--c);border-color:var(--c)}
+.eq-c i.c2{background:rgba(34,71,194,.25);border-color:var(--c)}
+.eq-c i.diff{outline:2.5px solid var(--ink);outline-offset:2px}
+.eq-op{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;color:var(--ink-3);text-align:center}
+.eq-r{font-family:var(--serif);font-size:20px;line-height:1.35;color:var(--c-ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .mx{min-height:600px}
+}
+@media (max-width:980px){
+  .jobs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .paths{grid-template-columns:minmax(0,1fr)}
+  .path{grid-template-columns:150px minmax(0,1fr);align-items:center;gap:4px 18px}
+  .path svg{grid-row:1/3;margin:0}
+  .path h3{font-size:18px}
+}
+@media (max-width:860px){
+  .mx{min-height:0;height:auto}
+  .mx-box{height:380px;min-height:0;margin:0 -4px}
+  .mx-col .l{display:none}
+  .mx-col .s{display:inline;font-size:12px}
+  .mx-row{font-size:13px;padding:3px 7px;min-height:44px}
+  .mx-read{grid-template-columns:minmax(0,1fr);min-height:0}
+  .mx-read-l{border-right:0;padding:0 0 6px;border-bottom:1px solid var(--c);margin-bottom:4px;display:flex;align-items:baseline;gap:10px}
+  .mx-name{font-size:21px}
+  .mx-q{font-size:15px}
+  .jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .jobs li{font-size:14px;padding:12px 8px}
+  .path{grid-template-columns:110px minmax(0,1fr);padding:14px}
+  .eq{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:8px 6px}
+  .eq-op:last-of-type{display:none}
+  .eq-r{grid-column:1/-1;font-size:18px}
+  .eq-r::before{content:"= ";color:var(--ink-3)}
+  .eq-c{gap:4px}
+  .eq-c i{width:18px;height:18px}
+  .eq-n{font-size:14px}
+}
+@media (max-width:860px){
+  .jobs li:last-child:nth-child(odd){grid-column:1/-1}
+}

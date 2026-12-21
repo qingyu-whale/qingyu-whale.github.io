@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="广告与货架策略｜王擎宇" data-title-en="Ads &amp; Shelf Strategy | Qingyu Wang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>广告与货架策略｜王擎宇</title>
+<meta name="description" content="快手电商广告的扶持策略，以及美团小象超市的首页货架改版。">
+<script>try{var l=localStorage.getItem('qw-lang');l=new URLSearchParams(location.search).get('lang')||l;document.documentElement.dataset.lang=l==='en'?'en':'zh'}catch(e){document.documentElement.dataset.lang='zh'}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="王擎宇 Qingyu Wang">
+<meta property="og:url" content="https://qingyu-whale.github.io/projects/ads-and-shelf.html">
+<link rel="canonical" href="https://qingyu-whale.github.io/projects/ads-and-shelf.html">
+<meta property="og:image" content="https://qingyu-whale.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="广告与货架策略｜王擎宇">
+<meta property="og:description" content="快手电商广告的扶持策略，以及美团小象超市的首页货架改版。2025.03–2026.03。">
+<link rel="stylesheet" href="../assets/vendor/fonts/newsreader/opsz.css">
+<link rel="stylesheet" href="../assets/vendor/fonts/hanken/index.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/ads.css">
+<link rel="stylesheet" href="../assets/css/proj.css">
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/charts.js" defer></script>
+<script src="../assets/js/auction.js" defer></script>
+<script src="../assets/js/ads.js" defer></script>
+</head>
+<body class="p4" data-root="../" data-page="ads-and-shelf">
+<a class="skip" href="#main"><span lang="zh">跳到正文</span><span lang="en">Skip to content</span></a>
+<header data-nav></header>
+
+<main id="main">
+<!-- ============ page head ============ -->
+<header class="phead">
+  <div class="phead-band" aria-hidden="true"></div>
+  <div class="phead-grid">
+    <div class="phead-text">
+      <p class="crumb"><i class="sym" data-sym="frac"></i><span><span lang="zh">项目 4 / 4</span><span lang="en">Project 4 of 4</span></span></p>
+      <h1><span lang="zh">广告与货架策略</span><span lang="en">Ads &amp; Shelf Strategy</span></h1>
+      <p class="sub"><span lang="zh"><span class="cl">快手电商广告的扶持策略，</span><span class="cl">以及美团小象超市的首页货架改版。</span></span><span lang="en">Ad-boosting strategies at Kuaishou <span class="nw">e-commerce</span>, and homepage shelf redesigns at Meituan&#39;s Xiaoxiang Supermarket.</span></p>
+      <p class="info"><span><span lang="zh">快手</span><span lang="en">Kuaishou</span></span><span><span lang="zh">电商广告产品部，广告策略产品实习生，</span><span lang="en">E-commerce Ads, ad strategy product intern, </span><span class="num">2025.12–2026.03</span></span></p>
+      <p class="info"><span><span lang="zh">美团</span><span lang="en">Meituan</span></span><span><span lang="zh">小象超市，商城产品经理实习生，</span><span lang="en">Xiaoxiang Supermarket, store product intern, </span><span class="num">2025.03–2025.07</span></span></p>
+      <p class="muted" style="max-width:30em"><span lang="zh">图中示意的是一次广告竞价，四条广告竞争同一个广告位。调价系数会提高 B 的排序分，系数超过 1.2 时 B 排到第一；图下的说明框给出这次替换的预期花费 diff。</span><span lang="en">The figure illustrates a single ad auction in which four ads compete for one slot. A bid multiplier raises B&#39;s ranking score, and once it exceeds 1.2, B moves into first place. The box below the figure gives the expected-spend delta of that swap.</span></p>
+    </div>
+
+    <div class="phead-vis">
+      <div class="auc" id="auc">
+        <div class="auc-stage">
+          <div class="auc-head" aria-hidden="true"><b><span lang="zh">排序分（含系数）</span><span lang="en">Ranking score (with α)</span></b><span><i class="sw solid"></i><span lang="zh">原始 eCPM</span><span lang="en">Original eCPM</span></span><span><i class="sw hatch"></i><span lang="zh">系数带来的增量</span><span lang="en">Increment from α</span></span></div>
+          <svg role="img" aria-label="排序分，示意数据"></svg>
+        </div>
+        <div class="auc-books">
+          <div class="book" data-book="rank"><h3><span><span lang="zh">排序分（含系数）</span><span lang="en">Ranking score (with α)</span></span><small><span lang="zh">决定排名</span><span lang="en">sets the order</span></small></h3><ol></ol></div>
+          <div class="book" data-book="real"><h3><span><span lang="zh">预期花费（去掉系数）</span><span lang="en">Expected spend (no α)</span></span><small><span lang="zh">真实价值</span><span lang="en">real value</span></small></h3><ol></ol></div>
+        </div>
+        <div class="auc-ctl">
+          <div class="auc-ctl-h"><label for="auc-a"><span lang="zh">B 的调价系数 α</span><span lang="en">Multiplier α on B</span></label><output for="auc-a" class="num">1.00</output></div>
+          <input class="auc-range" type="range" id="auc-a" min="1" max="1.5" step="0.01" value="1">
+          <div class="auc-ticks" aria-hidden="true"><span class="num">1.0</span><span class="flip num"><span lang="zh">1.2 排名翻转</span><span lang="en">1.2 rank flip</span></span><span class="num">1.5</span></div>
+          <p class="ctl-hint"><span lang="zh">可拖动滑块调整 α，两张排名表和预期花费 diff 同步更新。</span><span lang="en">The slider adjusts α; both ranking tables and the expected-spend delta update with it.</span></p>
+        </div>
+        <div class="auc-scn">
+          <p><span lang="zh">B 的真实转化率</span><span lang="en">B's real conversion rate</span></p>
+          <div class="seg" role="group" data-aria-zh="B 的真实转化率" data-aria-en="B's real conversion rate" aria-label="B 的真实转化率">
+            <button type="button" data-scn="acc" aria-pressed="true"><span lang="zh">与预估一致</span><span lang="en">As predicted</span><small class="num">4.0%</small></button>
+            <button type="button" data-scn="under" aria-pressed="false"><span lang="zh">模型低估</span><span lang="en">Underrated</span><small class="num"><span lang="zh">实际 5.0%</span><span lang="en">actual 5.0%</span></small></button>
+          </div>
+          <p class="ctl-hint"><span lang="zh">可切换，对比模型低估 B 的转化率时的结果。</span><span lang="en">Switching shows the case where the model underestimates B&#39;s conversion rate.</span></p>
+        </div>
+        <div class="auc-lamp" role="status" aria-live="polite"></div>
+        <p class="caption auc-cap"><span lang="zh">示意数据。eCPM = 点击率 × 转化率 × 出价 × 1000；diff 按每千次曝光计算。</span><span lang="en">Illustrative data. eCPM = CTR × CVR × bid × 1000; the delta is per thousand impressions.</span></p>
+      </div>
+    </div>
+
+    <div class="nstrip" style="--n:4">
+      <div><b class="num">+1.01%</b><span lang="zh">从未下单用户的广告转化</span><span lang="en">ad conversion, never-ordered users</span></div>
+      <div><b class="num">+5.3%</b><span lang="zh">粗排通过的用户-类目对占比</span><span lang="en">user–category pairs passing pre-rank</span></div>
+      <div><b class="num">+0.4%</b><span lang="zh">买家渗透率</span><span lang="en">buyer penetration</span></div>
+      <div><b class="num">+0.05pp</b><span lang="zh">小象超市大盘访购率</span><span lang="en">visit-to-purchase rate, Xiaoxiang</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="body">
+<!-- ============ at a glance ============ -->
+<section class="brief" aria-labelledby="brief-h">
+  <h2 class="brief-h" id="brief-h"><i class="sym" data-sym="frac"></i><span lang="zh">一览</span><span lang="en">At a glance</span></h2>
+  <dl>
+    <div><dt><span lang="zh">我的角色</span><span lang="en">Role</span></dt><dd><span lang="zh">快手广告策略产品实习生；美团小象超市商城产品经理实习生。</span><span lang="en">Ad strategy product intern at Kuaishou; storefront product manager intern at Meituan's Xiaoxiang Supermarket.</span></dd></div>
+    <div><dt><span lang="zh">做了什么</span><span lang="en">What I did</span></dt><dd><span lang="zh">在快手，以预期花费 diff 为北极星，设计并实验了低 U × 爆品扶持、关联品特征与用户-类目提权、人群顶价三个策略；在美团，把首页置顶坑位从人工配置推进到递补品和共享商品池，改版首页首屏，并新增「我常买」Tab。</span><span lang="en">At Kuaishou, with expected-spend delta as the north star, designed and tested three boosts: low-tier users × hit products, related-category features with user–category boosts, and audience-based boosts. At Meituan, moved pinned homepage slots from manual setup to backfill products and a shared pool, redesigned the first screen, and added a "Buy Again" tab.</span></dd></div>
+    <div><dt><span lang="zh">结果</span><span lang="en">Results</span></dt><dd class="res"><span lang="zh">从未下单用户广告转化 +1.01%；粗排通过的用户-类目对占比 +5.3%，买家渗透率 +0.4%；大盘访购率 +0.05pp，人均成交细分品类数 +0.89%。</span><span lang="en">Ad conversion of never-purchased users +1.01%; matched user–category pairs past pre-ranking +5.3%, buyer penetration +0.4%; visit-to-purchase +0.05pp, categories bought per user +0.89%.</span></dd></div>
+  </dl>
+</section>
+<!-- ============ Kuaishou ============ -->
+<section class="co" id="kuaishou" aria-labelledby="co-ks">
+  <i class="sym ghost" data-sym="frac" aria-hidden="true"></i>
+  <h2 id="co-ks"><span lang="zh">快手</span><span lang="en">Kuaishou</span></h2>
+  <div class="co-meta">
+    <p><span lang="zh">电商广告产品部，广告策略产品实习生</span><span lang="en">E-commerce Ads, ad strategy product intern</span><span class="num">，2025.12–2026.03</span></p>
+    <p class="what"><span lang="zh">我们组通过调价系数决定扶持哪些广告。这一部分包括三项内容：收益的衡量口径、面向低 U 用户的爆品扶持，以及关联品策略。</span><span lang="en">Our team used bid multipliers to decide which ads to boost. This part covers three topics: how gains were measured, hit-product boosting for low-tier users, and the associated-product strategy.</span></p>
+  </div>
+</section>
+
+<!-- ============ 1 north star ============ -->
+<section class="chap" aria-labelledby="h-1">
+  <h2 class="chap-h" id="h-1"><span lang="zh">收益的衡量口径</span><span lang="en">How gains were measured</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">快手的电商广告按 eCPM 排序。我们组通过调价系数提高部分广告的排序分，帮助它们赢得竞价。由于广告位数量有限，一条广告被提升，就会有另一条广告被替换下来。</span><span lang="en">Kuaishou ranks e-commerce ads by eCPM. Our team used bid multipliers to raise the ranking scores of selected ads so that they could win the auction. Because the number of ad slots is fixed, every ad that is lifted displaces another one.</span></p>
+    <figure class="fig panel">
+      <div class="panel-h"><h3><span lang="zh">排序分的构成</span><span lang="en">How the ranking score is built</span></h3><span><span lang="zh">红色一项由我们组调整</span><span lang="en">red: the term our team adjusts</span></span></div>
+      <div class="fx" role="img" data-aria-zh="排序分等于点击率乘转化率乘出价乘一千，再乘调价系数" data-aria-en="Ranking score equals CTR times CVR times bid times 1000, times the multiplier" aria-label="排序分等于点击率乘转化率乘出价乘一千，再乘调价系数">
+        <div class="fx-t"><b>pCTR</b><small><span lang="zh">模型预估</span><span lang="en">model</span></small></div><span class="fx-o">×</span>
+        <div class="fx-t"><b>pCVR</b><small><span lang="zh">模型预估</span><span lang="en">model</span></small></div><span class="fx-o">×</span>
+        <div class="fx-t"><b><span lang="zh">出价</span><span lang="en">Bid</span></b><small><span lang="zh">广告主设定</span><span lang="en">advertiser</span></small></div><span class="fx-o">×</span>
+        <div class="fx-t"><b class="num">1000</b><small>&nbsp;</small></div><span class="fx-o">=</span>
+        <div class="fx-t res"><b>eCPM</b><small><span lang="zh">原始</span><span lang="en">original</span></small></div><span class="fx-o">×</span>
+        <div class="fx-t mine"><b>α</b><small><span lang="zh">调价系数</span><span lang="en">multiplier</span></small></div><span class="fx-o">=</span>
+        <div class="fx-t final"><b><span lang="zh">排序分</span><span lang="en">Score</span></b><small><span lang="zh">用于排名</span><span lang="en">used for ranking</span></small></div>
+      </div>
+      <p class="fx-note"><b><span lang="zh">预期花费 diff</span><span lang="en">Expected-spend Δ</span></b><span><span lang="zh">= 被提升广告的真实价值 − 被替换广告的真实价值。真实价值去掉调价系数，按实际点击率和转化率计算。</span><span lang="en">= real value of the lifted ad − real value of the displaced ad. Real value is computed without α, using actual click and conversion rates.</span></span></p>
+    </figure>
+    <p style="margin-top:32px"><span lang="zh">因此，我们以预期花费 diff 作为北极星指标。曝光增加只说明策略已经生效；去掉调价系数、按实际点击率和转化率计算后，被提升的广告的真实价值高于被替换的广告，预期花费 diff 为正，策略才带来了真实收益。</span><span lang="en">For this reason, the expected-spend delta was our north-star metric. An increase in exposure only shows that the strategy has taken effect. The strategy creates a real gain only when, with the multiplier removed and actual click and conversion rates applied, the lifted ad is worth more than the ad it displaced, so that the expected-spend delta is positive.</span></p>
+    <figure class="fig">
+      <div class="split">
+        <div class="panel"><div class="panel-h"><h3><span lang="zh">按排序分：B 排第一</span><span lang="en">By ranking score: B ranks first</span></h3><span><span lang="zh">B 的系数 1.25</span><span lang="en">α on B = 1.25</span></span></div><div class="chart" id="ch-rank"></div></div>
+        <div class="panel"><div class="panel-h"><h3><span lang="zh">去掉系数：B 比 A 低 6.0</span><span lang="en">Without α: B is 6.0 below A</span></h3><span><span lang="zh">预期花费 diff = −6.0</span><span lang="en">expected-spend Δ = −6.0</span></span></div><div class="chart" id="ch-real"></div></div>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">同一次竞价的两种计算方式。按排序分计算，B 获得了广告位；去掉系数、按真实价值计算，B 比被替换的 A 低 6.0，这次替换的预期花费 diff 为负。页首的竞价图可以调整系数，演示同一过程。示意数据。</span><span lang="en">The same auction computed two ways. By ranking score, B wins the slot. By real value without α, B is 6.0 below the displaced A, so the expected-spend delta of this swap is negative. The auction figure at the top of the page shows the same process with an adjustable multiplier. Illustrative data.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 2 low-tier users × hit products ============ -->
+<section class="chap" aria-labelledby="h-2">
+  <h2 class="chap-h" id="h-2"><span lang="zh">低 U 用户 × 爆品</span><span lang="en">Low-tier users × hit products</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">低 U 用户指近 30 天下单 0 次或 1 次的用户。这类用户的行为数据少，模型难以准确学习，转化也不稳定。我们为他们准备了一个爆品池：按商业化消耗、订单数和品牌商家消耗各取前 100 个商品，合并后约 260 个。</span><span lang="en">Low-tier users are those who placed zero or one order in the past 30 days. There is little behavioral data on them, so the model cannot learn them accurately and their conversion is unstable. We built a hit-product pool for this group from the top 100 products by ad spend, by order count and by brand-merchant spend, about 260 products after merging.</span></p>
+    <figure class="fig">
+      <div class="split">
+        <div class="panel"><div class="panel-h"><h3><span lang="zh">爆品池：三个前 100 名单取并集</span><span lang="en">The pool: three top-100 lists, merged</span></h3><span><span lang="zh">合计约 260 个品</span><span lang="en">≈260 products</span></span></div><div class="chart" id="ch-venn"></div></div>
+        <div class="panel"><div class="panel-h"><h3><span lang="zh">按 GMV 与按订单数的排名</span><span lang="en">Rank by GMV and by orders</span></h3><span><span lang="zh">类目名次</span><span lang="en">category rank</span></span></div><div class="chart" id="ch-slope"></div></div>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">三圆图中各区域的数字为商品数，三个名单有重叠，合计约 260 个而不是 300 个。排名图中，按 GMV 排名靠前的类目是酒水和家电，按订单数排名靠前的是零食和日化。示意数据。</span><span lang="en">In the Venn diagram, each region shows a product count. The three lists overlap, so the total is about 260 rather than 300. In the rank chart, the leading categories by GMV are liquor and appliances, while by order count they are snacks and household goods. Illustrative data.</span></figcaption>
+    </figure>
+    <p style="margin-top:32px"><span lang="zh">选品时同时参考订单数而不只看 GMV，是因为 GMV 靠前的多为酒水和家电，订单数靠前的则是零食、日化这类更容易促成首单的商品。第一版对整个人群统一扶持，没有做用户与商品的一一匹配，因为这部分用户样本太少，匹配结果不可靠。</span><span lang="en">Order count was used alongside GMV because the GMV leaders were mostly liquor and appliances, whereas the order-count leaders were snacks and household goods, which are more likely to prompt a first purchase. The first version boosted the whole segment uniformly instead of matching individual users to products, since the sample was too small for the matching to be reliable.</span></p>
+    <figure class="fig panel">
+      <div class="panel-h"><h3><span lang="zh">三个策略对应的用户分层</span><span lang="en">User tiers served by each strategy</span></h3><span><span lang="zh">点越大相关度越高，实心为主攻层</span><span lang="en">larger dot = more relevant; solid = main target</span></span></div>
+      <table class="mx">
+        <thead><tr><th scope="col"><span class="sr-only"><span lang="zh">用户分层</span><span lang="en">User tier</span></span></th>
+          <th scope="col"><span lang="zh">爆品扶持</span><span lang="en">Hit products</span><small><span lang="zh">本节</span><span lang="en">this section</span></small></th>
+          <th scope="col"><span lang="zh">关联品</span><span lang="en">Associated items</span><small><span lang="zh">下一节</span><span lang="en">next section</span></small></th>
+          <th scope="col"><span lang="zh">人群顶价</span><span lang="en">Audience boost</span><small>&nbsp;</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">U0<small><span lang="zh">从未下单</span><span lang="en">never ordered</span></small></th>
+            <td class="res"><i class="lv l3 main" aria-hidden="true"></i><span class="r">+1.01%<small><span lang="zh">广告独立转化</span><span lang="en">ad conversion</span></small></span></td>
+            <td><i class="lv l0" aria-hidden="true"></i><span class="sr-only"><span lang="zh">没有购买历史，不适用</span><span lang="en">no purchase history; not applicable</span></span></td>
+            <td><i class="lv l2" aria-hidden="true"></i></td></tr>
+          <tr><th scope="row">U1<small><span lang="zh">新客</span><span lang="en">new customer</span></small></th>
+            <td class="res"><i class="lv l2 on" aria-hidden="true"></i><span class="r">+0.57%<small><span lang="zh">共同转化</span><span lang="en">ad + organic</span></small></span></td>
+            <td><i class="lv l2" aria-hidden="true"></i></td>
+            <td><i class="lv l2" aria-hidden="true"></i></td></tr>
+          <tr><th scope="row">U2<small><span lang="zh">成长中</span><span lang="en">growing</span></small></th>
+            <td><i class="lv l1" aria-hidden="true"></i></td>
+            <td><i class="lv l3 main" aria-hidden="true"></i></td>
+            <td><i class="lv l2" aria-hidden="true"></i></td></tr>
+          <tr><th scope="row">U3+<small><span lang="zh">高价值</span><span lang="en">high value</span></small></th>
+            <td><i class="lv l0" aria-hidden="true"></i></td>
+            <td><i class="lv l2" aria-hidden="true"></i></td>
+            <td><i class="lv l1" aria-hidden="true"></i></td></tr>
+        </tbody>
+      </table>
+      <div class="mx-key" aria-hidden="true"><span><i class="lv l3 main"></i><span lang="zh">主攻</span><span lang="en">main target</span></span><span><i class="lv l2"></i><span lang="zh">兼顾</span><span lang="en">also helps</span></span><span><i class="lv l0"></i><span lang="zh">基本不适用</span><span lang="en">barely applies</span></span></div>
+      <figcaption class="fig-cap"><span lang="zh">着色的两格为实验结果，其余格子为定性判断。U0 用户没有购买历史，无法推算关联类目，因此关联品策略不适用于这一层。</span><span lang="en">The two shaded cells are experiment results; the other cells are qualitative judgments. U0 users have no purchase history, so no associated categories can be derived and the associated-product strategy does not apply to them.</span></figcaption>
+    </figure>
+    <figure class="fig">
+      <div id="kpi-lowu"></div>
+      <figcaption class="fig-cap"><span lang="zh">低 U × 爆品实验的三项结果。</span><span lang="en">Three results from the low-tier × hit-product experiment.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 3 associated products ============ -->
+<section class="chap" aria-labelledby="h-3">
+  <h2 class="chap-h" id="h-3"><span lang="zh">关联品</span><span lang="en">Associated products</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">购买口红的用户，接下来购买定妆散粉的概率较高，但模型对这类组合的转化预估偏低，预估与实际的比值 PCOC 小于 1。</span><span lang="en">Users who have just bought lipstick are relatively likely to buy setting powder next, but the model underestimated conversion for pairs like this: the ratio of predicted to actual conversion (PCOC) was below 1.</span></p>
+    <figure class="fig">
+      <div class="split-73">
+        <div class="panel"><div class="panel-h"><h3><span lang="zh">关联组合的 PCOC</span><span lang="en">PCOC of associated pairs</span></h3><span><span lang="zh">预估 ÷ 实际</span><span lang="en">predicted ÷ actual</span></span></div><div class="chart" id="ch-pcoc"></div></div>
+        <div class="stages">
+          <div class="stage"><b><span lang="zh">模型</span><span lang="en">Model</span></b><div><h4><span lang="zh">将关联关系加入特征</span><span lang="en">Add the association as a feature</span></h4><p><span lang="zh">逐步修正模型的预估。</span><span lang="en">Corrects the predictions over time.</span></p></div></div>
+          <div class="stage on"><b><span lang="zh">策略</span><span lang="en">Strategy</span></b><div><h4><span lang="zh">对组合加调价系数</span><span lang="en">Boost the pairs</span></h4><p><span lang="zh">对这些「用户-类目」组合加系数，在短期内弥补预估偏差。</span><span lang="en">A multiplier on these user–category pairs offsets the underestimate in the short term.</span></p></div></div>
+        </div>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">点位于虚线左侧，表示模型低估了该组合的转化。模型侧和策略侧的两条应对路径列在图旁。示意数据。</span><span lang="en">Dots to the left of the dashed line are pairs whose conversion the model underestimates. The two responses, on the model side and the strategy side, are listed beside the chart. Illustrative data.</span></figcaption>
+    </figure>
+    <p style="margin-top:32px"><span lang="zh">我们从两方面处理：模型侧将关联关系加入特征，逐步修正预估；策略侧先对这些「用户-类目」组合加调价系数，作为短期补充。最初按最细的四级类目匹配，配出的组合很少，且大多在粗排阶段被过滤，调价系数难以发挥作用。因此匹配粒度上收到三级类目，同时用关联度阈值和 10%–20% 的调价系数控制噪声。</span><span lang="en">We addressed this on two fronts. On the model side, the association was added as a feature to correct the predictions over time. On the strategy side, these user–category pairs received a bid multiplier as a short-term measure. Matching at the finest, fourth category level produced very few pairs, and most were filtered out in pre-ranking, so the multiplier had little to act on. Matching was therefore moved up to the third category level, with an affinity threshold and a 10–20% multiplier to keep noise down.</span></p>
+    <figure class="fig panel">
+      <div class="panel-h"><h3><span lang="zh">四级匹配与三级匹配</span><span lang="en">Matching at level 4 and level 3</span></h3><span><span lang="zh">以美妆类目为例</span><span lang="en">beauty categories as an example</span></span></div>
+      <div class="seg-row">
+        <div class="seg" role="group" data-aria-zh="匹配粒度" data-aria-en="Matching level" aria-label="匹配粒度">
+          <button type="button" data-tree="l4" aria-pressed="true"><span lang="zh">四级类目</span><span lang="en">Level 4</span></button>
+          <button type="button" data-tree="l3" aria-pressed="false"><span lang="zh">三级类目</span><span lang="en">Level 3</span></button>
+        </div>
+        <span class="ctl-hint"><span lang="zh">可切换匹配粒度，对比配出的组合数。</span><span lang="en">Switching the level compares how many pairs are formed.</span></span>
+      </div>
+      <div class="split-73">
+        <div><div class="chart" id="ch-tree"></div></div>
+        <div><div class="chart" id="ch-survive"></div>
+          <div class="tree-note" id="tree-note" aria-live="polite">
+            <p data-for="l4"><span lang="zh">按四级类目匹配时，只有「哑光口红 → 定妆散粉」这一对能够相连，配出的组合很少，大多数在粗排阶段被过滤。</span><span lang="en">At level 4, only matte lipstick → setting powder connects. Few pairs are formed, and most are filtered out in pre-ranking.</span></p>
+            <p data-for="l3" hidden><span lang="zh">上收到三级类目后，整个「唇部彩妆」与整个「底妆」相连，配出的组合和通过粗排的组合都明显增加，调价系数因此能够发挥作用。</span><span lang="en">At level 3, all of lip makeup links to all of base makeup. Both the number of pairs and the number passing pre-ranking rise considerably, which gives the multiplier something to act on.</span></p>
+          </div>
+        </div>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">类目为举例，组合数为示意数据。</span><span lang="en">The categories are examples; the pair counts are illustrative.</span></figcaption>
+    </figure>
+    <figure class="fig">
+      <div id="kpi-assoc"></div>
+      <figcaption class="fig-cap"><span lang="zh">关联品策略的两项结果。</span><span lang="en">Two results from the associated-product strategy.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Meituan ============ -->
+<section class="co" id="meituan" aria-labelledby="co-mt">
+  <i class="sym ghost" data-sym="frac" aria-hidden="true"></i>
+  <h2 id="co-mt"><span lang="zh">美团</span><span lang="en">Meituan</span></h2>
+  <div class="co-meta">
+    <p><span lang="zh">小象超市，商城产品经理实习生</span><span lang="en">Xiaoxiang Supermarket, store product intern</span><span class="num">，2025.03–2025.07</span></p>
+    <p class="what"><span lang="zh">这段实习处理的是货架位，包括各品类置顶的坑位和首页首屏。</span><span lang="en">This internship dealt with shelf positions: the top slots in each category and the first screen of the home page.</span></p>
+  </div>
+</section>
+
+<!-- ============ 4 slots ============ -->
+<section class="chap" aria-labelledby="h-4">
+  <h2 class="chap-h" id="h-4"><span lang="zh">品类置顶坑位</span><span lang="en">Top slots in each category</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">小象超市各品类「为你推荐」列表最上方的几个坑位由运营手动配置，但爆款商品经常缺货，缺货后最好的位置就会空出来。一期我做了递补品功能：主推品缺货时自动替换为备选商品，备选列表支持 Excel 批量上传。二期与搜推团队合作建设了共享商品池，多个坑位共用一个商品池，由模型排序，坑位数量也不再需要写死。</span><span lang="en">At Xiaoxiang Supermarket, the top slots in each category&#39;s &quot;Recommended for you&quot; list were configured manually by the operations team. Best-sellers often ran out of stock, which left the most valuable slots empty. In phase one I built a backup-product feature: when a featured item is out of stock, a backup item replaces it automatically, and backup lists can be uploaded in bulk from Excel. In phase two, together with the search and recommendation team, we built a shared product pool from which several slots draw, ranked by the model, so the number of slots no longer has to be hard-coded.</span></p>
+    <figure class="fig panel">
+      <div class="panel-h"><h3><span lang="zh">坑位的填充流程</span><span lang="en">How a slot is filled</span></h3><span><span lang="zh">二期替代了一期的递补逻辑</span><span lang="en">phase 2 replaced the phase 1 logic</span></span></div>
+      <div class="sf">
+        <div class="sf-top">
+          <div class="sf-box"><span lang="zh">请求一个置顶坑位</span><span lang="en">A top slot is requested</span><small><span lang="zh">运营配好的主推品</span><span lang="en">featured item set by ops</span></small><div class="mini-slot" aria-hidden="true"><i class="out"></i><i></i><i></i><i></i></div></div>
+          <div class="sf-arr" aria-hidden="true"></div>
+          <div class="sf-qw"><div class="sf-q"><span lang="zh">主推品有货？</span><span lang="en">Featured item in stock?</span></div></div>
+          <div class="sf-arr" aria-hidden="true"><i><span lang="zh">有</span><span lang="en">yes</span></i></div>
+          <div class="sf-box ok sf-yes"><span lang="zh">展示主推品</span><span lang="en">Show the featured item</span><small><span lang="zh">与原逻辑相同</span><span lang="en">unchanged</span></small></div>
+        </div>
+        <div class="sf-down" aria-hidden="true"><div><i><span lang="zh">没货</span><span lang="en">out of stock</span></i></div></div>
+        <div class="sf-lanes">
+          <div class="lane"><p class="lane-h"><span lang="zh">一期</span><span lang="en">Phase 1</span><small><span lang="zh">递补品，由我负责</span><span lang="en">backup items, my work</span></small></p>
+            <ol><li><span lang="zh">递补列表</span><span lang="en">Backup list</span><small><span lang="zh">运营配置，支持 Excel 批量上传</span><span lang="en">set by ops, bulk upload from Excel</span></small></li>
+                <li><span lang="zh">取第一个有货的递补品</span><span lang="en">First backup in stock</span></li>
+                <li class="end"><span lang="zh">填进坑位</span><span lang="en">Fill the slot</span></li></ol></div>
+          <div class="lane two"><p class="lane-h"><span lang="zh">二期</span><span lang="en">Phase 2</span><small><span lang="zh">与搜推团队合作</span><span lang="en">with search &amp; rec</span></small></p>
+            <ol><li class="pool"><span lang="zh">共享商品池</span><span lang="en">Shared pool</span><small><span lang="zh">多个坑位共用</span><span lang="en">several slots, one pool</span></small><span class="pool-dots" aria-hidden="true"><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></span></li>
+                <li><span lang="zh">模型排序</span><span lang="en">Model ranks</span></li>
+                <li><span lang="zh">去重</span><span lang="en">De-duplicate</span><small><span lang="zh">同一商品只占一个坑位</span><span lang="en">one item, one slot</span></small></li>
+                <li class="end"><span lang="zh">填进坑位</span><span lang="en">Fill the slots</span><small><span lang="zh">坑位数量不写死</span><span lang="en">slot count not hard-coded</span></small></li></ol></div>
+        </div>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">流程起点的小方格表示一排坑位，红色虚线格为缺货的主推品。流程按实际逻辑重新绘制。</span><span lang="en">The small squares at the start of the flow represent a row of slots, and the dashed red square is an out-of-stock featured item. The flow is redrawn from the actual logic.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 5 above the fold ============ -->
+<section class="chap" aria-labelledby="h-5">
+  <h2 class="chap-h" id="h-5"><span lang="zh">首页首屏和「我常买」</span><span lang="en">Above the fold, and Buy Again</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">首屏是首页最有价值的位置。我们调整了通栏的曝光，让转化更高的模块和下方的猜你喜欢更早出现；上线后大盘访购率提升 0.05pp，人均购买的细分品类数提升 0.89%。此外，猜你喜欢中新增了「我常买」Tab，商品卡上标注购买次数。超市用户复购频繁，过去需要通过搜索找到常买的商品，现在可以直接在首页购买，同时也节省了搜索流量。</span><span lang="en">The first screen is the most valuable space on the home page. We adjusted the banner&#39;s exposure so that higher-converting modules and the recommendation feed below appear earlier. After launch, the visit-to-purchase rate rose by 0.05pp and the number of subcategories bought per user rose by 0.89%. We also added a &quot;Buy Again&quot; tab to the feed, with each product card showing how many times the user has bought it. Grocery shoppers reorder frequently. Previously they had to search for these items, and now they can buy them directly from the home page, which also saves search traffic.</span></p>
+    <figure class="fig panel">
+      <div class="panel-h"><h3><span lang="zh">首页改版前后</span><span lang="en">Home page, before and after</span></h3><span><span lang="zh">红虚线是首屏折叠线</span><span lang="en">red dashes: the fold</span></span></div>
+      <div class="fold" id="fold">
+        <div class="fold-col">
+          <h4><span lang="zh">改版前</span><span lang="en">Before</span><small><span lang="zh">通栏占据较大面积</span><span lang="en">a tall banner</span></small></h4>
+          <div class="phone"><div class="phone-screen hs"><div class="hs-in">
+            <div class="w-search"></div>
+            <div class="w-banner" style="height:calc(var(--u) * 210)"><span><span lang="zh">通栏</span><span lang="en">Banner</span></span></div>
+            <div class="w-icons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="w-tiles"><div class="w-tile"><span><span lang="zh">瓷片</span><span lang="en">Tile</span></span></div><div class="w-tile"></div><div class="w-tile"></div><div class="w-tile"></div></div>
+            <div class="w-mid"></div>
+            <div class="w-mid"></div>
+          </div></div></div>
+          <div class="below"><div class="hs-in">
+            <div class="w-tabs"><span class="cur"><span lang="zh">为你推荐</span><span lang="en">For you</span></span><span><span lang="zh">时令</span><span lang="en">Seasonal</span></span></div>
+            <div class="w-feed"><div class="w-card"><i></i><b></b></div><div class="w-card"><i></i><b></b></div></div>
+          </div></div>
+        </div>
+        <div class="fold-col">
+          <h4><span lang="zh">改版后</span><span lang="en">After</span><small><span lang="zh">猜你喜欢进入首屏</span><span lang="en">the feed is above the fold</span></small></h4>
+          <div class="phone"><div class="phone-screen hs"><div class="hs-in">
+            <div class="w-search"></div>
+            <div class="w-banner" style="height:calc(var(--u) * 96)"><span><span lang="zh">通栏</span><span lang="en">Banner</span></span></div>
+            <div class="w-icons"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="w-tiles"><div class="w-tile"><span><span lang="zh">瓷片</span><span lang="en">Tile</span></span></div><div class="w-tile"></div></div>
+            <div class="w-tabs"><span><span lang="zh">为你推荐</span><span lang="en">For you</span></span><span class="new"><span lang="zh">我常买</span><span lang="en">Buy again</span></span></div>
+            <div class="w-feed"><div class="w-card"><i></i><b></b><em><span lang="zh">买过 3 次</span><span lang="en">Bought 3×</span></em></div><div class="w-card"><i></i><b></b><em><span lang="zh">买过 5 次</span><span lang="en">Bought 5×</span></em></div></div>
+            <div class="w-feed"><div class="w-card"><i></i><b></b><em><span lang="zh">买过 2 次</span><span lang="en">Bought 2×</span></em></div><div class="w-card"><i></i><b></b></div></div>
+          </div></div></div>
+          <div class="below"><div class="hs-in">
+            <div class="w-feed"><div class="w-card"><i></i><b></b></div><div class="w-card"><i></i><b></b></div></div>
+          </div></div>
+        </div>
+        <div class="fold-line" aria-hidden="true"><span><span lang="zh">首屏折叠线</span><span lang="en">The fold</span></span></div>
+      </div>
+      <div class="fold-notes">
+        <p><b><span lang="zh">通栏高度降低</span><span lang="en">A shorter banner</span></b><span lang="zh">空出的高度用于转化更高的入口。</span><span lang="en">The freed height goes to higher-converting entries.</span></p>
+        <p><b><span lang="zh">猜你喜欢提前露出</span><span lang="en">The feed appears earlier</span></b><span lang="zh">首屏即可看到一排商品。</span><span lang="en">A row of products is visible on the first screen.</span></p>
+        <p><b><span lang="zh">「我常买」Tab</span><span lang="en">A Buy Again tab</span></b><span lang="zh">复用猜你喜欢的双列样式，商品卡上标注购买次数。</span><span lang="en">Reuses the feed&#39;s two-column cards, with a badge showing the purchase count.</span></p>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">线框为示意，按手机屏幕比例绘制，并非实际设计稿。</span><span lang="en">The wireframes are illustrative and drawn to phone proportions; they are not the actual design files.</span></figcaption>
+    </figure>
+    <figure class="fig">
+      <div id="kpi-home"></div>
+      <figcaption class="fig-cap"><span lang="zh">首屏改版的两项结果。</span><span lang="en">Two results from the above-the-fold rework.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 6 review ============ -->
+<section class="chap" aria-labelledby="h-6" data-toc-top>
+  <h2 class="chap-h" id="h-6"><span lang="zh">复盘</span><span lang="en">Review</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">两段实习处理的都是有限位置的分配。广告位和货架坑位的数量固定，策略决定由哪些广告或商品占据位置，再通过实验检验结果。在快手，衡量口径是去掉系数后的预期花费 diff，曝光增加只作为策略生效的信号；在小象超市，衡量口径是大盘访购率和人均购买的细分品类数。</span><span lang="en">Both internships dealt with allocating a limited number of positions. Ad slots and shelf slots are fixed in number, so the strategy decides which ads or products take them, and experiments check the result. At Kuaishou the measure was the expected-spend delta with multipliers removed, and higher exposure was treated only as a sign that the strategy had taken effect. At Xiaoxiang Supermarket the measures were the visit-to-purchase rate and the number of subcategories bought per user.</span></p>
+    <p><span lang="zh">调价系数适合在短期内弥补预估偏差，长期的修正仍要依靠模型侧，例如关联品策略中加入的关联特征。低 U 用户的样本较少，第一版选择统一扶持整个人群；用户与商品的一一匹配，需要在样本更充足时才可靠。</span><span lang="en">A bid multiplier can offset prediction bias in the short term, but a lasting correction depends on the model, as with the association feature added for associated products. For low-tier users, the first version boosted the whole segment uniformly, because reliable user-to-product matching needs more data than this group provides.</span></p>
+    <figure class="fig panel">
+      <div class="chart" id="ch-recap"></div>
+      <figcaption class="fig-cap"><span lang="zh">候选多、位置少，红色为获得位置的候选。</span><span lang="en">Many candidates and few positions; red marks the candidates that received one.</span></figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+
+<nav data-pager></nav>
+</main>
+
+<footer data-foot></footer>
+<script>
+/* fold line sits at the bottom edge of the phones */
+addEventListener('DOMContentLoaded', () => {
+  const fold = document.getElementById('fold'), line = fold.querySelector('.fold-line'), ph = fold.querySelector('.phone');
+  const place = () => { line.style.top = (ph.offsetTop + ph.offsetHeight + 7) + 'px'; };
+  place(); if ('ResizeObserver' in window) new ResizeObserver(place).observe(fold);
+});
+</script>
+<script src="../assets/js/toc.js" defer></script>
+</body>
+</html>

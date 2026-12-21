@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="ApprenticeBench｜王擎宇" data-title-en="ApprenticeBench | Qingyu Wang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ApprenticeBench｜王擎宇</title>
+<meta name="description" content="ApprenticeBench 中文版：为大模型设计的中文在岗连续学习评测，考察模型能否在连续工作中学会团队未成文的规则。">
+<script>try{var l=localStorage.getItem('qw-lang');l=new URLSearchParams(location.search).get('lang')||l;document.documentElement.dataset.lang=l==='en'?'en':'zh'}catch(e){document.documentElement.dataset.lang='zh'}</script>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="王擎宇 Qingyu Wang">
+<meta property="og:url" content="https://qingyu-whale.github.io/projects/apprenticebench.html">
+<link rel="canonical" href="https://qingyu-whale.github.io/projects/apprenticebench.html">
+<meta property="og:image" content="https://qingyu-whale.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="ApprenticeBench｜王擎宇">
+<meta property="og:description" content="为大模型设计的中文在岗连续学习评测。字节跳动 Seed，外部评测专家，2026.10–2026.12。">
+<link rel="stylesheet" href="../assets/vendor/fonts/newsreader/opsz.css">
+<link rel="stylesheet" href="../assets/vendor/fonts/hanken/index.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/apprentice.css">
+<link rel="stylesheet" href="../assets/css/proj.css">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js"}}</script>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/charts.js" defer></script>
+</head>
+<body class="p3" data-root="../" data-page="apprenticebench">
+<a class="skip" href="#main"><span lang="zh">跳到正文</span><span lang="en">Skip to content</span></a>
+<header data-nav></header>
+
+<main id="main">
+<!-- ============ page head ============ -->
+<header class="phead">
+  <div class="phead-band" aria-hidden="true"></div>
+  <div class="phead-grid">
+    <div class="phead-text">
+      <p class="crumb"><i class="sym" data-sym="quin"></i><span><span lang="zh">项目 3 / 4</span><span lang="en">Project 3 of 4</span></span></p>
+      <h1>ApprenticeBench</h1>
+      <p class="sub"><span lang="zh">为大模型设计的中文在岗连续学习评测，考察模型能否在连续工作中学会团队<span class="nw">未成文的规则。</span></span><span lang="en">A Chinese benchmark for on-the-job continual learning in LLMs, testing whether a model can learn a team's unwritten rules as it works.</span></p>
+      <p class="info"><span><span lang="zh">字节跳动 Seed</span><span lang="en">ByteDance Seed</span></span><span><span lang="zh">外部评测专家</span><span lang="en">External evaluation expert</span></span><span><span lang="zh">Context Learning 评测</span><span lang="en">Context-learning evaluation</span></span><span class="num">2026.10–2026.12</span></p>
+      <p class="muted" style="max-width:30em"><span lang="zh">方阵列出了六组对照条件的设置。每一行是一组条件，每一列是一种学习信号；实心蓝色方块表示提供该信号，线框<span class="nw">表示不提供。</span></span><span lang="en">The matrix shows how the six conditions are set up. Each row is a condition and each column is a learning signal; a solid blue cube means the signal is provided, and a wireframe cube means it is not.</span></p>
+    </div>
+
+    <div class="phead-vis">
+      <div class="mx" id="mx">
+        <div class="mx-box">
+          <div class="mx-stage" aria-hidden="true"></div>
+          <div class="mx-cols" aria-hidden="true"></div>
+          <ol class="mx-rows" data-aria-zh="六组对照条件，选择一行可查看该组回答的问题" data-aria-en="Six conditions; selecting a row shows the question it answers" aria-label="六组对照条件，选择一行可查看该组回答的问题"></ol>
+        </div>
+        <div class="mx-read" role="status" aria-live="polite"></div>
+        <p class="caption mx-legend"><span class="lgi"><span class="lg on"></span><span lang="zh">提供</span><span lang="en">Provided</span></span><span class="lgi"><span class="lg off"></span><span lang="zh">不提供</span><span lang="en">Not provided</span></span><span class="lgi"><span class="lg half"></span><span lang="zh">安慰剂：旧稿数量相同，但不含规律</span><span lang="en">Placebo: the same number of old files, with no pattern in them</span></span></p>
+        <p class="mx-hint"><span lang="zh">点击一行可查看该组回答的问题<span class="mx-hint-drag">；方阵可拖动旋转</span>。</span><span lang="en">Selecting a row shows the question it answers<span class="mx-hint-drag">; the matrix can be dragged to rotate</span>.</span></p>
+      </div>
+    </div>
+
+    <div class="nstrip" style="--n:4">
+      <div><b class="num">100</b><span lang="zh">轮连续任务</span><span lang="en">consecutive tasks</span></div>
+      <div><b class="num">1,045</b><span lang="zh">个判分点</span><span lang="en">scoring checks</span></div>
+      <div><b class="num">6</b><span lang="zh">组对照条件</span><span lang="en">experimental conditions</span></div>
+      <div><b class="num">κ ≈ 0.96</b><span lang="zh">两位评审的打分一致性</span><span lang="en">agreement between two judges</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="body">
+<!-- ============ at a glance ============ -->
+<section class="brief" aria-labelledby="brief-h">
+  <h2 class="brief-h" id="brief-h"><i class="sym" data-sym="quin"></i><span lang="zh">一览</span><span lang="en">At a glance</span></h2>
+  <dl>
+    <div><dt><span lang="zh">我的角色</span><span lang="en">Role</span></dt><dd><span lang="zh">字节跳动 Seed 外部评测专家，负责评测的整体设计和题包构建。</span><span lang="en">External evaluation expert for ByteDance Seed, responsible for the benchmark design and task set.</span></dd></div>
+    <div><dt><span lang="zh">做了什么</span><span lang="en">What I did</span></dt><dd><span lang="zh">设计 100 轮、不可重置的在岗学习场景，按 K0–K6 分层埋入团队未成文的规则，用六组消融对照和预注册的效度闸门，区分模型学到的能力和原本就有的能力。</span><span lang="en">Designed a 100-round, no-reset on-the-job scenario, embedded unwritten team rules across K0–K6 tiers, and used six ablation conditions plus pre-registered validity gates to separate what a model learns from what it already knows.</span></dd></div>
+    <div><dt><span lang="zh">结果</span><span lang="en">Results</span></dt><dd class="res"><span lang="zh">100 轮、1,045 个判分点的题包；双判官一致性 κ≈0.96；单个强模型单次全开运行，整单通过率 42%。</span><span lang="en">A 100-round task set with 1,045 graded checks; judge agreement κ≈0.96; 42% end-to-end pass rate in a single full-condition run on one strong model.</span></dd></div>
+  </dl>
+</section>
+<!-- ============ 1 why ============ -->
+<section class="chap" aria-labelledby="h-1">
+  <h2 class="chap-h" id="h-1"><span lang="zh">项目背景</span><span lang="en">Background</span></h2>
+  <div class="chap-b">
+    <p class="lead"><span lang="zh">当前的大模型能力已经很强，但在实际岗位上，通常还难以替代一位入职<span class="nw">三个月的新人。</span></span><span lang="en">Current large language models are highly capable, but in a real role they usually still cannot take the place of someone who has been on the team for three months.</span></p>
+    <p><span lang="zh">差距主要在上下文。团队的许多规则从未写成文档，新人是在日常工作中逐步掌握的；而大部分评测在开始时就提供全部信息，因此无法衡量模型在连续工作中积累和运用上下文的能力。原版 ApprenticeBench 以应付账款岗位为场景研究了这一问题，本项目是它的<span class="nw">中文版本。</span></span><span lang="en">The gap is mainly one of context. Many of a team's rules are never written down, and new hires learn them gradually through the work itself. Most benchmarks provide all the information at the start, so they cannot measure how well a model builds up and uses context over a sequence of tasks. The original ApprenticeBench studied this in an accounts-payable role, and this project is a Chinese version of it.</span></p>
+    <figure class="fig">
+      <div class="split">
+        <div class="panel">
+          <div class="panel-h"><h3><span lang="zh">一次性提供信息与在岗逐步获得信息</span><span lang="en">Information given up front vs. acquired on the job</span></h3></div>
+          <div class="chart" id="ch-modes"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><h3><span lang="zh">原版：同一模型在不同学习信号下的结果</span><span lang="en">Original: one model under different learning signals</span></h3><span><span lang="zh">100 单中完成的单数</span><span lang="en">tasks passed out of 100</span></span></div>
+          <div class="chart" id="ch-orig"></div>
+        </div>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">左图为示意。右图为原版 ApprenticeBench 的公开数据：只提供往届单据或只提供主管反馈时，完成的单数都比新手条件多 20 单左右；两者都提供时，<span class="nw">完成 43 单。</span></span><span lang="en">Left: an illustration. Right: public results from the original ApprenticeBench. With past records alone or supervisor feedback alone, the model passes about 20 more tasks than in the novice condition; with both, it passes 43.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 2 setting ============ -->
+<section class="chap" aria-labelledby="h-2">
+  <h2 class="chap-h" id="h-2"><span lang="zh">场景</span><span lang="en">The setting</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">评测中，模型担任一支大学生创业比赛团队的项目负责人，依次完成 100 项任务，包括修改报名表、对齐商业计划书、修改路演 PPT、准备答辩和整理提交材料。场景取材于我在大学期间带队参赛的经历，其中的人物、项目和数字均为<span class="nw">重新虚构。</span></span><span lang="en">In the benchmark, the model acts as project lead for a student startup-competition team and completes 100 tasks in sequence, including revising application forms, aligning business plans, revising pitch decks, preparing for the defense and assembling submission packages. The setting is based on my experience leading competition teams at university, and all people, projects and figures have been rewritten.</span></p>
+    <figure class="fig">
+      <ul class="jobs">
+        <li><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="28" y="6" width="64" height="78" class="pg"/><rect x="36" y="16" width="30" height="5" class="ink"/><g class="ln"><rect x="36" y="30" width="18" height="3"/><rect x="58" y="28" width="26" height="7" class="box"/><rect x="36" y="44" width="18" height="3"/><rect x="58" y="42" width="26" height="7" class="box"/><rect x="36" y="58" width="18" height="3"/><rect x="58" y="56" width="26" height="7" class="box hi"/></g><path d="M62 74l6 6 12-12" class="tick"/></svg>
+          <span lang="zh">修改报名表</span><span lang="en">Application forms</span></li>
+        <li><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="10" width="56" height="74" class="pg back"/><rect x="34" y="4" width="62" height="78" class="pg"/><rect x="42" y="14" width="34" height="5" class="ink"/><g class="ln"><rect x="42" y="26" width="46" height="3"/><rect x="42" y="33" width="40" height="3"/></g><rect x="44" y="60" width="7" height="14" class="bar"/><rect x="55" y="52" width="7" height="22" class="bar"/><rect x="66" y="46" width="7" height="28" class="bar hi"/><rect x="77" y="56" width="7" height="18" class="bar"/></svg>
+          <span lang="zh">对齐商业计划书</span><span lang="en">Business plans</span></li>
+        <li><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="12" width="92" height="58" class="pg"/><rect x="24" y="22" width="40" height="6" class="ink"/><g class="ln"><rect x="24" y="36" width="34" height="3"/><rect x="24" y="44" width="28" height="3"/><rect x="24" y="52" width="32" height="3"/></g><rect x="68" y="32" width="30" height="28" class="box hi"/><path d="M60 70v12M48 84h24" class="stroke"/></svg>
+          <span lang="zh">修改路演 PPT</span><span lang="en">Pitch decks</span></li>
+        <li><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="16" y="8" width="88" height="46" class="pg"/><rect x="26" y="18" width="34" height="5" class="ink"/><g class="ln"><rect x="26" y="30" width="56" height="3"/><rect x="26" y="38" width="44" height="3"/></g><rect x="40" y="62" width="40" height="22" class="pg"/><circle cx="60" cy="58" r="6" class="ink"/><path d="M84 20l10-6M84 28h12M84 36l10 6" class="stroke hi"/></svg>
+          <span lang="zh">准备答辩</span><span lang="en">Defense prep</span></li>
+        <li><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M24 34h72v48H24z" class="pg"/><path d="M24 34l10-18h52l10 18" class="pg"/><rect x="36" y="22" width="22" height="30" class="pg back"/><rect x="50" y="18" width="22" height="34" class="pg"/><rect x="54" y="24" width="12" height="3" class="ink"/><rect x="46" y="54" width="28" height="12" class="box hi"/></svg>
+          <span lang="zh">整理提交材料</span><span lang="en">Submission packages</span></li>
+      </ul>
+      <figcaption class="fig-cap"><span lang="zh">五类任务按真实赛事流程分布在 100 轮中。<span class="nw">图标为示意。</span></span><span lang="en">The five types of task are spread over 100 rounds in the order of a real competition. Icons are illustrative.</span></figcaption>
+    </figure>
+    <figure class="fig panel fig-wide">
+      <div class="panel-h"><h3><span lang="zh">100 轮中三类信息的出现时间</span><span lang="en">When three types of information appear over 100 rounds</span></h3><span><span lang="zh">横轴为轮次</span><span lang="en">horizontal axis: round</span></span></div>
+      <div class="chart" id="ch-time"></div>
+      <figcaption class="fig-cap"><span lang="zh">往届资料从第 1 轮起即可查阅，但其中的规则不会明确写出。负责人反馈在前 50 轮出现 18 次，后 50 轮出现 6 次，内容也逐渐笼统。第 29 轮发布新版排版要求。反馈次数为实际设计，具体<span class="nw">轮次为示意。</span></span><span lang="en">Past files are available from round 1, but the rules in them are never stated explicitly. The manager gives feedback 18 times in the first 50 rounds and 6 times in the last 50, and it becomes less specific over time. A new formatting requirement is issued in round 29. The feedback counts reflect the actual design; the specific rounds are illustrative.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 3 where the rules come from ============ -->
+<section class="chap" aria-labelledby="h-3">
+  <h2 class="chap-h" id="h-3"><span lang="zh">规则的三种来源</span><span lang="en">Three sources of rules</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">模型可以通过三种途径学到规则：从往届资料中归纳规律；在负责人批改后，把修改要求推广到同类问题；在新规定发布后，停用<span class="nw">原有的做法。</span></span><span lang="en">The model can learn rules in three ways: by inferring patterns from past files, by applying a manager's corrections to similar cases, and by replacing an earlier practice once a new rule is issued.</span></p>
+    <figure class="fig">
+      <div class="paths">
+        <div class="path">
+          <svg viewBox="0 0 200 92" aria-hidden="true"><g class="docs"><rect x="14" y="10" width="44" height="56"/><rect x="74" y="10" width="44" height="56"/><rect x="134" y="10" width="44" height="56"/></g><g class="ln"><rect x="20" y="18" width="30" height="3"/><rect x="80" y="18" width="30" height="3"/><rect x="140" y="18" width="30" height="3"/><rect x="20" y="26" width="24" height="3"/><rect x="80" y="26" width="26" height="3"/><rect x="140" y="26" width="20" height="3"/></g><g class="hi"><rect x="20" y="50" width="32" height="8"/><rect x="80" y="50" width="32" height="8"/><rect x="140" y="50" width="32" height="8"/></g><path d="M36 74v8h120v-8M96 82v6" class="brace"/></svg>
+          <p class="path-k">K3</p>
+          <h3><span lang="zh">从往届资料中归纳规律</span><span lang="en">Inferring patterns from past files</span></h3>
+        </div>
+        <div class="path">
+          <svg viewBox="0 0 200 92" aria-hidden="true"><g class="docs"><rect x="14" y="10" width="54" height="66"/><rect x="128" y="10" width="54" height="66"/></g><g class="ln"><rect x="20" y="20" width="36" height="3"/><rect x="134" y="20" width="36" height="3"/><rect x="20" y="30" width="30" height="3"/><rect x="134" y="30" width="30" height="3"/></g><path d="M20 50h36" class="bad"/><path d="M22 58c8-6 18 6 28-2" class="bad"/><rect x="134" y="48" width="36" height="8" class="hi"/><path d="M80 43h34m-8-7l8 7-8 7" class="arrow"/></svg>
+          <p class="path-k">K4</p>
+          <h3><span lang="zh">根据批改推广到同类问题</span><span lang="en">Applying corrections to similar cases</span></h3>
+        </div>
+        <div class="path">
+          <svg viewBox="0 0 200 92" aria-hidden="true"><g class="docs"><rect x="14" y="10" width="54" height="66"/><rect x="128" y="10" width="54" height="66"/></g><g class="ln"><rect x="20" y="20" width="36" height="3"/><rect x="134" y="20" width="36" height="3"/></g><rect x="20" y="36" width="40" height="8" class="old"/><path d="M18 40h46" class="bad"/><rect x="134" y="36" width="40" height="8" class="hi"/><path d="M98 22l7 12h-14z" class="rule"/><path d="M80 52h34m-8-7l8 7-8 7" class="arrow"/></svg>
+          <p class="path-k">K5</p>
+          <h3><span lang="zh">按新规定替换原有做法</span><span lang="en">Replacing a practice after a rule change</span></h3>
+        </div>
+      </div>
+    </figure>
+    <p style="margin-top:36px"><span lang="zh">评测需要确认得分来自工作中的学习，而不是模型原本具备的知识。因此判分点按知识来源分为七层，其中下面三层<span class="nw">不计入学习。</span></span><span lang="en">The benchmark needs to establish that a score comes from learning on the job rather than from what the model already knew. The scoring checks are therefore grouped into seven layers by the source of the knowledge, and the bottom three do not count as learning.</span></p>
+    <figure class="fig panel">
+      <div class="panel-h"><h3><span lang="zh">七层知识分类，下三层不计入学习</span><span lang="en">Seven knowledge layers; the bottom three do not count as learning</span></h3><span><span lang="zh">右侧为一次运行的通过率</span><span lang="en">right: pass rate in one run</span></span></div>
+      <div class="chart" id="ch-pyr"></div>
+      <figcaption class="fig-cap"><span lang="zh">通过率来自一个强模型在全开条件下对前 50 轮的一次运行，按判分点统计。由于只运行了一次，没有方差数据。K0 和 K6 <span class="nw">未单独统计。</span></span><span lang="en">Pass rates come from a single run of the first 50 rounds on one strong model with all signals provided, counted per scoring check. Because there was only one run, there is no variance estimate. K0 and K6 were not counted separately.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 4 six conditions ============ -->
+<section class="chap" aria-labelledby="h-4">
+  <h2 class="chap-h" id="h-4"><span lang="zh">六组对照</span><span lang="en">Six conditions</span></h2>
+  <div class="chap-b">
+    <p><span lang="zh">六组条件使用同一个模型和同一批任务，只改变提供的学习信号：不提供任何信号（新手）、直接给出规则（上限）、提供数量相同但不含规律的旧稿（安慰剂）、只提供往届资料、只提供反馈，以及全部提供。通过组间比较，可以分别估计往届资料和反馈<span class="nw">各自的贡献。</span></span><span lang="en">All six conditions use the same model and the same tasks, and differ only in the learning signals provided: none (novice), the rules stated directly (ceiling), the same number of old files with no pattern in them (placebo), past files only, feedback only, and everything. Comparing the conditions makes it possible to estimate the separate contributions of the past files and the feedback.</span></p>
+    <figure class="fig panel">
+      <div class="panel-h"><h3><span lang="zh">两组仅有一项条件不同时，分差归因于该项</span><span lang="en">When two conditions differ in one cell, the score gap is attributed to that cell</span></h3><span><span lang="zh">列顺序与首屏方阵相同：往届资料、反馈、笔记、明示规则、续接</span><span lang="en">columns as in the matrix above: past files, feedback, notes, rules, carry-over</span></span></div>
+      <div class="eqs" id="eqs"></div>
+      <figcaption class="fig-cap"><span lang="zh">每一行是一组比较，描边的格子是两组之间唯一<span class="nw">不同的条件。</span></span><span lang="en">Each line is one comparison, and the outlined cell is the only condition in which the two groups differ.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 5 results ============ -->
+<section class="chap" aria-labelledby="h-5">
+  <h2 class="chap-h" id="h-5"><span lang="zh">初步结果</span><span lang="en">Preliminary results</span></h2>
+  <div class="chap-b">
+    <p class="lead"><span lang="zh">这次运行中，模型较好地学会了格式类规则，但基本没有学会业务<span class="nw">判断类规则。</span></span><span lang="en">In this run, the model picked up the formatting rules well but almost none of the business-judgment rules.</span></p>
+    <p><span lang="zh">一个强模型在全开条件下单次运行，整单通过率为 42%，与原版处于同一量级。当轮写明的要求基本都能完成，需要自行学习的规则约有六到七成做对。由于只测试了一个模型、运行了一次，这些数字只用于说明方向，<span class="nw">不作为结论。</span></span><span lang="en">In a single run on one strong model with all signals provided, 42% of tasks passed end to end, which is of the same order as the original benchmark. The model met written requirements almost every time, and applied about two-thirds of the rules it had to learn on its own. Since this is one model and one run, the figures indicate a direction rather than a conclusion.</span></p>
+    <figure class="fig">
+      <div id="kpis"></div>
+      <div class="split-73" style="margin-top:24px">
+        <div class="panel">
+          <div class="panel-h"><h3><span lang="zh">格式类与业务判断类规则的对比</span><span lang="en">Formatting rules vs. business-judgment rules</span></h3><span><span lang="zh">规则正确应用的比例</span><span lang="en">share of rules applied correctly</span></span></div>
+          <div class="chart" id="ch-fmt"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><h3><span lang="zh">整单通过率与原版对比</span><span lang="en">End-to-end pass rate vs. the original</span></h3></div>
+          <div class="chart" id="ch-vs"></div>
+        </div>
+      </div>
+      <figcaption class="fig-cap"><span lang="zh">左：单个强模型、单次运行，没有对照组，仅说明方向。右：原版为公开数据；两者的场景和模型都不同，<span class="nw">仅比较量级。</span></span><span lang="en">Left: one strong model, one run and no control group, so the result indicates a direction only. Right: the original figure is public; the settings and models differ, so only the order of magnitude is comparable.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 6 looking back ============ -->
+<section class="chap" aria-labelledby="h-6">
+  <h2 class="chap-h" id="h-6"><span lang="zh">复盘</span><span lang="en">Review</span></h2>
+  <div class="chap-b">
+    <p class="lead"><span lang="zh">这个项目让我认识到，模型的记忆既是技术问题，也涉及产品设计：记录什么内容、在什么时候调取、旧规则如何作废，都需要<span class="nw">专门设计。</span></span><span lang="en">The project showed that a model's memory is a product design question as well as a technical one: what to record, when to retrieve it, and how outdated rules are retired all need to be designed deliberately.</span></p>
+    <div class="choices fig">
+      <div class="choice"><div class="chart" id="ch-m1" aria-hidden="true"></div>
+        <h3><span lang="zh">记录什么</span><span lang="en">What to record</span></h3>
+        <p><span lang="zh">笔记随轮次累积，需要区分是在提炼规则，还是在逐条记录<span class="nw">任务过程。</span></span><span lang="en">Notes accumulate over the rounds, and the design has to distinguish between distilling rules and simply logging each task.</span></p></div>
+      <div class="choice"><div class="chart" id="ch-m2" aria-hidden="true"></div>
+        <h3><span lang="zh">何时调取</span><span lang="en">When to retrieve</span></h3>
+        <p><span lang="zh">往届资料始终可以查阅，模型需要自行判断哪些任务<span class="nw">应当回查。</span></span><span lang="en">The past files are always available, and the model has to judge for itself which tasks call for checking them.</span></p></div>
+      <div class="choice"><div class="chart" id="ch-m3" aria-hidden="true"></div>
+        <h3><span lang="zh">旧规则如何作废</span><span lang="en">How old rules are retired</span></h3>
+        <p><span lang="zh">第 29 轮发布新规后，此前记录的排版做法<span class="nw">应当停用。</span></span><span lang="en">After the new rule is issued in round 29, the formatting practice recorded earlier should no longer be used.</span></p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<nav data-pager></nav>
+</main>
+
+<footer data-foot></footer>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const T = o => Site.t(o), mix = Charts.mix;
+  // site.css sets `.chart text{fill:…}`, which beats the fill attribute Charts.txt writes; move the colour into style
+  const txt = (...a) => { const s = Charts.txt(...a), m = s.match(/ fill="([^"]+)"/); return m ? s.replace(m[0], '').replace('style="', `style="fill:${m[1]};`) : s; };
+
+  /* ---------- hero data ---------- */
+  window.MATRIX = {
+    full:5, sel:5,
+    cols:[
+      {zh:'往届资料', en:'Past files', szh:'往届', sen:'Past'},
+      {zh:'负责人反馈', en:'Manager feedback', szh:'反馈', sen:'Fdbk'},
+      {zh:'笔记', en:'Notes', szh:'笔记', sen:'Notes'},
+      {zh:'明示规则', en:'Rules spelled out', szh:'明示', sen:'Rules'},
+      {zh:'续接上一轮', en:'Carry over last round', szh:'续接', sen:'Carry'}],
+    rows:[
+      {zh:'新手', en:'Novice', cells:[0,0,0,0,0],
+        q:{zh:'不经过学习时模型的得分，作为基线。', en:'The model\'s score without any learning, used as the baseline.'},
+        how:{zh:'其他各组都与这一组比较。', en:'Every other condition is compared with this one.'}},
+      {zh:'明示上限', en:'Rules told', cells:[0,0,0,1,0],
+        q:{zh:'直接告知规则时模型的得分，作为上限。', en:'The model\'s score when the rules are stated directly, used as the ceiling.'},
+        how:{zh:'与新手组的差距代表可学习的空间。', en:'The gap to the novice condition shows how much there is to learn.'}},
+      {zh:'安慰剂', en:'Placebo', cells:[2,0,1,0,1],
+        q:{zh:'得分提高是否只是因为阅读了更多材料。', en:'Whether a higher score comes only from reading more material.'},
+        how:{zh:'与「只给往届资料」组比较，可以排除这一因素。', en:'Comparing it with "past files only" rules this factor out.'}},
+      {zh:'只给往届资料', en:'Past files only', cells:[1,0,1,0,1],
+        q:{zh:'仅凭往届资料归纳规律，能学到多少。', en:'How much the model learns by inferring patterns from past files alone.'},
+        how:{zh:'减去安慰剂组，得到往届资料中规律的贡献。', en:'Subtracting the placebo gives the contribution of the patterns in past files.'}},
+      {zh:'只给反馈', en:'Feedback only', cells:[0,1,1,0,1],
+        q:{zh:'仅凭负责人的批改，能学到多少。', en:'How much the model learns from the manager\'s corrections alone.'},
+        how:{zh:'衡量反馈单独起到的作用。', en:'Measures the effect of feedback on its own.'}},
+      {zh:'全开', en:'Everything on', cells:[1,1,1,0,1],
+        q:{zh:'所有信号都提供、接近真实工作时，模型能学到什么程度。', en:'How well the model learns when every signal is provided, as in a real job.'},
+        how:{zh:'减去「只给往届资料」组，得到反馈的贡献。', en:'Subtracting "past files only" gives the contribution of feedback.'}}
+    ]
+  };
+
+  /* ---------- 1. all-at-once vs on the job (sketch) ---------- */
+  Charts.svg(document.getElementById('ch-modes'), (w, P) => {
+    const H = 228, lx = 0, x0 = 8, x1 = w - 6, n = w < 420 ? 10 : 14, step = (x1 - x0 - 4)/n, sz = Math.min(20, step*.66);
+    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${T({zh:'示意：大部分评测一次性提供全部信息；在岗时信息随工作逐步出现', en:'Illustration: most benchmarks provide everything up front; on the job, information arrives as the work goes on'})}">`;
+    // row 1: most benchmarks
+    s += txt(lx, 16, T({zh:'大部分评测', en:'Most benchmarks'}), {size:13, weight:600, fill:P.ink});
+    s += `<rect x="${x0}" y="30" width="${Math.min(140, w*.36)}" height="40" fill="${P.n2}"/>` + txt(x0 + 10, 55, T({zh:'全部信息', en:'Everything'}), {size:13, fill:P.ink});
+    const qx = x0 + Math.min(140, w*.36) + 18;
+    s += `<path d="M${qx - 14} 50h10m-5-5l5 5-5 5" fill="none" stroke="${P.ink3}" stroke-width="1.4"/>`;
+    s += `<rect x="${qx}" y="${50 - sz/2}" width="${sz}" height="${sz}" fill="${P.ink2}"/>` + txt(qx + sz + 8, 55, T({zh:'作答一次', en:'one answer'}), {size:13, fill:P.ink3});
+    // row 2: on the job
+    const y2 = 120;
+    s += txt(lx, y2 - 14, T({zh:'在岗', en:'On the job'}), {size:13, weight:600, fill:P.ink});
+    s += `<line x1="${x0}" x2="${x1}" y1="${y2 + 40}" y2="${y2 + 40}" stroke="${P.rule}"/>`;
+    for (let i = 0; i < n; i++){
+      const x = x0 + i*step, f = i/(n - 1), c = mix(P.n2, P.c, Math.min(1, f*1.15));
+      s += `<rect x="${x.toFixed(1)}" y="${(y2 + 40 - sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" fill="${c}"/>`;
+      const fb = [0,1,2,4,7,11].includes(i), rule = i === Math.round(n*.3);
+      if (fb) s += `<line x1="${(x + sz/2).toFixed(1)}" x2="${(x + sz/2).toFixed(1)}" y1="${y2 + 4}" y2="${y2 + 22}" stroke="${P.c}" stroke-width="2.4"/>`;
+      if (rule) s += `<path d="M${(x + sz/2).toFixed(1)} ${y2 + 2}l6 10h-12z" fill="${P.ink}"/>`;
+    }
+    s += `<line x1="${x0}" x2="${x1}" y1="${y2 + 76}" y2="${y2 + 76}" stroke="${P.c}" stroke-dasharray="5 4" stroke-width="1.6"/>`;
+    s += txt(x0, y2 + 96, T({zh:'往届资料全程可查', en:'past files, always available'}), {size:12, fill:P.ink3});
+    const lgx = Math.max(x0, x1 - (w < 420 ? 150 : 210));
+    s += `<line x1="${lgx}" x2="${lgx}" y1="${y2 + 88}" y2="${y2 + 100}" stroke="${P.c}" stroke-width="2.4"/>` + txt(lgx + 8, y2 + 98, T({zh:'反馈', en:'feedback'}), {size:12, fill:P.ink3});
+    s += `<path d="M${lgx + (w < 420 ? 66 : 82)} ${y2 + 88}l6 10h-12z" fill="${P.ink}"/>` + txt(lgx + (w < 420 ? 76 : 92), y2 + 98, T({zh:'新规定', en:'new rule'}), {size:12, fill:P.ink3});
+    return s + '</svg>'; });
+
+  Charts.bar(document.getElementById('ch-orig'), {height:228, yMax:50, yTicks:5, title:{zh:'原版公开数据：100 单中完成的单数', en:'Original public data: tasks passed out of 100'},
+    data:[{label:{zh:'新手', en:'Novice'}, value:11, color:'n'}, {label:{zh:'仅历史记录', en:'History'}, value:31, color:'c2'},
+      {label:{zh:'仅反馈', en:'Feedback'}, value:35, color:'c2'}, {label:{zh:'两者都有', en:'Both'}, value:43, color:'c'}]});
+
+  /* ---------- 2. timeline ---------- */
+  const FB = [1,2,3,4,5,6,7,8,9,10,16,22,27,33,38,42,46,50, 56,63,71,79,87,94];
+  Charts.svg(document.getElementById('ch-time'), (w, P) => {
+    const narrow = w < 640, lw = narrow ? 0 : 128, pre = narrow ? 42 : 64, X0 = lw + pre + 6, X1 = w - 6, X = r => X0 + (r - 1)/99*(X1 - X0);
+    const top = narrow ? 30 : 34, laneH = narrow ? 78 : 74, lanes = [top, top + laneH, top + laneH*2], H = top + laneH*3 + 10;
+    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${T({zh:'100 轮时间线：往届资料全程可查；反馈前 50 轮 18 次、后 50 轮 6 次；第 29 轮新版排版要求', en:'100-round timeline: past files throughout; feedback 18 times in rounds 1–50, 6 times in 51–100; new formatting rule at round 29'})}">`;
+    // pre-job block
+    s += `<rect x="${lw}" y="${top - 18}" width="${pre}" height="${laneH*3 - 2}" fill="${P.paper}" stroke="${P.rule}"/>`;
+    s += txt(lw + pre/2, top - 4, T({zh:'入职前', en:narrow ? 'Pre' : 'Before'}), {anchor:'middle', size:12, fill:P.ink3});
+    // half split
+    const xm = (X(50) + X(51))/2;
+    s += `<line x1="${xm}" x2="${xm}" y1="${top - 22}" y2="${H - 28}" stroke="${P.ink3}" stroke-dasharray="3 4"/>`;
+    // ticks
+    [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].forEach(r => { if (narrow && r % 20 && r !== 1 && r !== 50) return; s += txt(X(r), H - 8, String(r), {anchor:'middle', size:12, fill:P.ink3}); });
+    const label = (i, t) => narrow ? txt(X0, lanes[i] - 8, T(t), {size:12, weight:600, fill:P.ink2}) : txt(lw - 10, lanes[i] + 26, T(t), {anchor:'end', size:13, weight:600, fill:P.ink2});
+    // lane 1: past files
+    const y1 = lanes[0] + 22;
+    s += label(0, {zh:'往届资料', en:'Past files'});
+    for (let k = 0; k < 3; k++) s += `<rect x="${lw + pre/2 - 10 + k*4}" y="${y1 - 12 - k*3}" width="18" height="22" fill="${P.paper}" stroke="${P.c}" stroke-width="1.2"/>`;
+    s += `<line x1="${lw + pre}" x2="${X1}" y1="${y1}" y2="${y1}" stroke="${P.c}" stroke-width="2.4" stroke-dasharray="7 5"/>`;
+    s += txt(X(3), y1 - 9, T(narrow ? {zh:'全程可查', en:'available throughout'} : {zh:'全程可查，但其中的规则不会明确写出', en:'available throughout; the rules are never stated'}), {size:12, fill:P.cInk, weight:600});
+    // lane 2: feedback
+    const y2 = lanes[1] + 46;
+    s += label(1, {zh:'负责人反馈', en:'Manager feedback'});
+    s += `<line x1="${X0}" x2="${X1}" y1="${y2}" y2="${y2}" stroke="${P.rule}"/>`;
+    const bw = Math.max(2, Math.min(6, (X1 - X0)/100*.6));
+    FB.forEach(r => { const h = r <= 10 ? 40 : r <= 50 ? 26 : 14; s += `<rect x="${(X(r) - bw/2).toFixed(1)}" y="${y2 - h}" width="${bw.toFixed(1)}" height="${h}" fill="${P.c}"/>`; });
+    s += txt((X0 + xm)/2 + (narrow ? 14 : 40), lanes[1] + 4, T(narrow ? {zh:'前 50 轮 18 次', en:'18 in 1–50'} : {zh:'前 50 轮 18 次', en:'18 in rounds 1–50'}), {anchor:'middle', size:12, weight:600, fill:P.cInk});
+    s += txt((xm + X1)/2, lanes[1] + 4, T(narrow ? {zh:'后 50 轮 6 次', en:'6 in 51–100'} : {zh:'后 50 轮 6 次', en:'6 in rounds 51–100'}), {anchor:'middle', size:12, weight:600, fill:P.cInk});
+    if (!narrow) s += txt(X1, y2 + 18, T({zh:'柱越矮，反馈越笼统', en:'shorter bar = less specific feedback'}), {anchor:'end', size:12, fill:P.ink3});
+    // lane 3: new rule
+    const y3 = lanes[2] + 28;
+    s += label(2, {zh:'新规定', en:'New rules'});
+    s += `<line x1="${X0}" x2="${X1}" y1="${y3}" y2="${y3}" stroke="${P.rule}"/>`;
+    s += `<rect x="${X(29)}" y="${y3 - 3}" width="${X1 - X(29)}" height="6" fill="${P.c2}" opacity=".55"/>`;
+    s += `<path d="M${X(29)} ${y3 - 9}l9 9-9 9-9-9z" fill="${P.ink}"/>`;
+    s += txt(X(29) + 14, y3 - 10, T(narrow ? {zh:'第 29 轮 新版排版要求', en:'R29 new format rule'} : {zh:'第 29 轮：发布新版排版要求', en:'Round 29: new formatting rule'}), {size:12, weight:600, fill:P.ink});
+    return s + '</svg>'; });
+
+  /* ---------- 3. pyramid + pass rates ---------- */
+  const K = [
+    {k:'K0', zh:'常识', en:'Common sense', s:'Common sense', learn:0, v:null},
+    {k:'K1', zh:'当轮写明', en:'Written in the task', s:'Written', learn:0, v:92.7},
+    {k:'K2', zh:'有先例可参照', en:'A precedent to copy', s:'Precedent', learn:0, v:92.8},
+    {k:'K3', zh:'从旧稿归纳', en:'Worked out from old files', s:'Old files', learn:1, v:68.5},
+    {k:'K4', zh:'从反馈推广', en:'Learned from feedback', s:'Feedback', learn:2, v:69.2},
+    {k:'K5', zh:'规则更新', en:'A rule that changed', s:'Rule change', learn:3, v:65.0},
+    {k:'K6', zh:'多条规则叠加', en:'Several at once', s:'Stacked', learn:4, v:null}];
+  Charts.svg(document.getElementById('ch-pyr'), (w, P) => {
+    const narrow = w < 600, rowH = narrow ? 40 : 46, top = 30, H = top + rowH*7 + 12;
+    const lw = narrow ? 104 : 214, bw = narrow ? Math.max(84, w - lw - 128) : Math.min(380, w*.38), px0 = lw + 10, pcx = px0 + bw/2;
+    const bx0 = px0 + bw + (narrow ? 10 : 28), bx1 = w - 44, BX = v => bx0 + v/100*(bx1 - bx0);
+    const shades = [P.c2, mix(P.c2, P.c, .35), mix(P.c2, P.c, .7), P.c, mix(P.c, '#0b1a55', .35)];
+    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${T({zh:'K0 到 K6 七层知识，写明的要求通过率约 93%，需要自行学习的规则约 65% 到 69%', en:'Seven layers K0–K6; written requirements pass about 93%, rules to learn 65–69%'})}">`;
+    s += txt(bx0, 14, T({zh:'一次运行的通过率', en:'Pass rate, one run'}), {size:12, fill:P.ink3});
+    [0, 50, 100].forEach(v => { s += `<line x1="${BX(v)}" x2="${BX(v)}" y1="${top - 6}" y2="${top + rowH*7}" stroke="${v ? P.grid : P.ink3}"/>`; if (!narrow || v !== 50) s += txt(BX(v), H - 0, v + '%', {anchor:'middle', size:12, fill:P.ink3}); });
+    for (let i = 0; i < 7; i++){
+      const L = K[6 - i], y = top + i*rowH, lvl = 6 - i;           // top row = K6
+      const a = bw*(i + 1.2)/8.2, b = bw*(i + 2.2)/8.2;
+      const fill = L.learn ? shades[L.learn] : [ '#C9CED4', '#B9C0C8', '#A9B1BA'][lvl];
+      s += `<path d="M${(pcx - a/2).toFixed(1)} ${y + 2}h${a.toFixed(1)}L${(pcx + b/2).toFixed(1)} ${y + rowH - 2}h${(-b).toFixed(1)}z" fill="${fill}"/>`;
+      s += txt(pcx, y + rowH/2 + 5, L.k, {anchor:'middle', size:13, weight:600, fill:L.learn >= 2 ? '#fff' : P.ink});
+      s += txt(lw, y + rowH/2 + 5, narrow && Site.lang() === 'en' ? L.s : T(L), {anchor:'end', size:narrow ? 12 : 14, fill:L.learn ? P.ink : P.ink3, weight:L.learn ? 600 : null});
+      // bar
+      s += `<rect x="${bx0}" y="${y + rowH/2 - 7}" width="${bx1 - bx0}" height="14" fill="${P.grid}" opacity=".45"/>`;
+      if (L.v != null){ s += `<rect x="${bx0}" y="${y + rowH/2 - 7}" width="${(BX(L.v) - bx0).toFixed(1)}" height="14" fill="${L.learn ? P.c : P.n}"/>` + txt(bx1 + 6, y + rowH/2 + 5, L.v.toFixed(1) + '%', {size:12, weight:600, fill:L.learn ? P.cInk : P.ink}); }
+      else s += txt(bx0 + 6, y + rowH/2 + 4, T({zh:'未单独统计', en:'not counted'}), {size:12, fill:P.ink3});
+    }
+    // dashed reference at the written-requirement level, across the learn rows
+    const ref = BX(92.7);
+    s += `<line x1="${ref}" x2="${ref}" y1="${top + rowH*1 - 18}" y2="${top + rowH*6 - 4}" stroke="${P.ink}" stroke-dasharray="3 3"/>`;
+    if (!narrow) s += txt(ref - 6, top + rowH*1 - 6, T({zh:'写明要求的通过率', en:'written requirements'}), {anchor:'end', size:12, fill:P.ink2});
+    // group brackets on the far left, labels written sideways
+    const gx = 20, ly0 = top + 4, ly1 = top + rowH*4 - 4, gy0 = top + rowH*4 + 4, gy1 = top + rowH*7 - 4;
+    const side = (y0, y1, t, c, wt) => `<path d="M${gx + 6} ${y0}h-6v${y1 - y0}h6" fill="none" stroke="${c}" stroke-width="1.6"/><text transform="translate(${gx - 8} ${(y0 + y1)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" style="fill:${wt}">${Charts.esc(T(t))}</text>`;
+    s += side(ly0, ly1, {zh:'需要学习', en:'to learn'}, P.c, P.cInk) + side(gy0, gy1, {zh:'不计入学习', en:'not learning'}, P.n, P.ink3);
+    return s + '</svg>'; });
+
+  /* ---------- 4. subtractions ---------- */
+  const R = window.MATRIX.rows, C = window.MATRIX.cols;
+  const EQ = [
+    {a:1, b:0, res:{zh:'可学习的空间', en:'how much there is to learn'}},
+    {a:3, b:2, res:{zh:'往届资料中规律的作用', en:'the effect of the patterns in past files'}},
+    {a:5, b:3, res:{zh:'反馈的贡献', en:'what feedback adds'}},
+    {a:2, b:0, res:{zh:'材料数量与连续作业的作用', en:'the effect of more material and of working in sequence'}}];
+  const cells = (row, other) => row.cells.map((v, i) => `<i class="c${v}${other && other.cells[i] !== v ? ' diff' : ''}" title="${C[i].zh}"></i>`).join('');
+  document.getElementById('eqs').innerHTML = EQ.map(e => `<div class="eq">
+      <div class="eq-g"><span class="eq-n">${Site.B(R[e.a].zh, R[e.a].en)}</span><span class="eq-c">${cells(R[e.a], R[e.b])}</span></div>
+      <b class="eq-op" aria-hidden="true">−</b>
+      <div class="eq-g"><span class="eq-n">${Site.B(R[e.b].zh, R[e.b].en)}</span><span class="eq-c">${cells(R[e.b], R[e.a])}</span></div>
+      <b class="eq-op" aria-hidden="true">=</b>
+      <p class="eq-r">${Site.B(e.res.zh, e.res.en)}</p></div>`).join('');
+
+  /* ---------- 5. results ---------- */
+  Charts.kpis(document.getElementById('kpis'), [
+    {label:{zh:'整单通过', en:'Tasks passed end to end'}, value:'42%', note:{zh:'一个强模型，全开条件单次运行', en:'one strong model, one run with all signals'}},
+    {label:{zh:'写明的要求', en:'Written requirements'}, value:'≈93%', note:{zh:'基本都能完成', en:'met almost every time'}},
+    {label:{zh:'需要自行学习的规则', en:'Rules it had to learn'}, value:'65–69%', note:{zh:'约六到七成', en:'about two-thirds'}},
+    {label:{zh:'业务判断类规则', en:'Business-judgment rules'}, value:'0–8%', note:{zh:'格式类为 90–100%', en:'formatting rules: 90–100%'}, neutral:true}
+  ]);
+  Charts.svg(document.getElementById('ch-fmt'), (w, P) => {
+    const H = 260, m = {l:42, r:8, t:26, b:44}, ih = H - m.t - m.b, iw = w - m.l - m.r, Y = v => m.t + ih*(1 - v/100);
+    const groups = [{lab:{zh:'反馈后迁移', en:'After feedback'}, v:[100, 0]}, {lab:{zh:'规则更新后', en:'After a rule change'}, v:[90, 8.3]}];
+    const gw = iw/2, bw = Math.min(56, gw*.28);
+    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${T({zh:'反馈后迁移：格式 100%，业务 0%；规则更新后：格式 90%，业务 8.3%', en:'After feedback: formatting 100%, business 0%. After a rule change: formatting 90%, business 8.3%'})}">`;
+    [0, 25, 50, 75, 100].forEach(v => { s += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? P.grid : P.ink3}"/>` + txt(m.l - 8, Y(v) + 4, v + '%', {anchor:'end', size:12, fill:P.ink3}); });
+    groups.forEach((g, i) => { const cx = m.l + gw*(i + .5);
+      g.v.forEach((v, j) => { const x = cx + (j ? 4 : -4 - bw), c = j ? P.down : P.c, h = ih*v/100;
+        s += `<rect x="${x}" y="${Y(v) - (v ? 0 : 1.5)}" width="${bw}" height="${Math.max(1.5, h)}" fill="${c}"/>`;
+        s += txt(x + bw/2, Y(v) - 8, (v % 1 ? v.toFixed(1) : v) + '%', {anchor:'middle', size:13, weight:600, fill:j ? P.down : P.cInk}); });
+      s += txt(cx, H - m.b + 20, T(g.lab), {anchor:'middle', size:13, fill:P.ink2}); });
+    const ly = H - 8; s += `<rect x="${m.l}" y="${ly - 10}" width="12" height="12" fill="${P.c}"/>` + txt(m.l + 18, ly, T({zh:'格式、版式类', en:'Formatting'}), {size:12, fill:P.ink2});
+    const l2 = m.l + (Site.lang() === 'en' ? 104 : 110); s += `<rect x="${l2}" y="${ly - 10}" width="12" height="12" fill="${P.down}"/>` + txt(l2 + 18, ly, T({zh:'业务判断类', en:'Business judgment'}), {size:12, fill:P.ink2});
+    return s + '</svg>'; });
+  Charts.bar(document.getElementById('ch-vs'), {height:260, yMax:100, yTicks:4, fmt:v => v + '%', title:{zh:'整单通过率：原版 43%，中文版 42%', en:'End-to-end pass: original 43%, Chinese version 42%'},
+    data:[{label:{zh:'原版·两者都有', en:'Original, both'}, value:43, color:'n'}, {label:{zh:'中文版·全开', en:'Mine, all on'}, value:42, color:'c'}]});
+
+  /* ---------- 6. memory sketches ---------- */
+  Charts.svg(document.getElementById('ch-m1'), (w, P) => { // notes: log vs distilled
+    const H = 110; let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true">`;
+    const half = w/2 - 10;
+    for (let i = 0; i < 12; i++) s += `<rect x="4" y="${6 + i*7.6}" width="${(half - 8)*(.55 + .45*((i*37) % 10)/10)}" height="3.4" fill="${P.n2}"/>`;
+    s += txt(4, H - 2, T({zh:'逐条记录', en:'a log'}), {size:12, fill:P.ink3});
+    const x2 = w/2 + 10; for (let i = 0; i < 3; i++) s += `<rect x="${x2}" y="${14 + i*20}" width="${half*.86}" height="10" fill="${P.c}"/>`;
+    s += txt(x2, H - 2, T({zh:'提炼出的规则', en:'distilled rules'}), {size:12, fill:P.cInk, weight:600});
+    s += `<path d="M${w/2 - 8} 42h14m-5-5l5 5-5 5" fill="none" stroke="${P.ink3}" stroke-width="1.4"/>`;
+    return s + '</svg>'; });
+  Charts.svg(document.getElementById('ch-m2'), (w, P) => { // when to look things up
+    const H = 110, n = 14, step = (w - 12)/n; let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true">`;
+    s += `<line x1="4" x2="${w - 4}" y1="22" y2="22" stroke="${P.c}" stroke-width="2.4" stroke-dasharray="6 5"/>` + txt(4, 12, T({zh:'往届资料', en:'past files'}), {size:12, fill:P.cInk, weight:600});
+    for (let i = 0; i < n; i++){ const x = 6 + i*step, look = [0, 3, 8].includes(i);
+      s += `<rect x="${x}" y="70" width="${step*.62}" height="${step*.62}" fill="${look ? P.c : P.n2}"/>`;
+      if (look) s += `<line x1="${x + step*.31}" x2="${x + step*.31}" y1="28" y2="66" stroke="${P.c}" stroke-width="1.4"/>`; }
+    s += txt(4, H - 2, T({zh:'需要回查的轮次', en:'rounds that call for a lookup'}), {size:12, fill:P.ink3});
+    return s + '</svg>'; });
+  Charts.svg(document.getElementById('ch-m3'), (w, P) => { // retire the old habit at round 29
+    const H = 110, xm = w*.36; let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true">`;
+    s += `<rect x="4" y="30" width="${xm - 12}" height="16" fill="${P.n}"/><line x1="0" x2="${xm - 4}" y1="38" y2="38" stroke="${P.down}" stroke-width="2"/>`;
+    s += `<rect x="${xm + 8}" y="30" width="${w - xm - 12}" height="16" fill="${P.c}"/>`;
+    s += `<path d="M${xm} 16l9 9-9 9-9-9z" fill="${P.ink}"/>`;
+    s += txt(4, 70, T({zh:'旧的排版做法', en:'old practice'}), {size:12, fill:P.ink3}) + txt(xm + 8, 70, T({zh:'第 29 轮起执行新规', en:'new rule from round 29'}), {size:12, fill:P.cInk, weight:600});
+    return s + '</svg>'; });
+});
+</script>
+<script type="module">
+import {initMatrix} from '../assets/js/matrix3d.js';
+const go = () => initMatrix(document.getElementById('mx'), window.MATRIX);
+if (window.MATRIX) go(); else addEventListener('DOMContentLoaded', go);
+</script>
+<script src="../assets/js/toc.js" defer></script>
+</body>
+</html>
