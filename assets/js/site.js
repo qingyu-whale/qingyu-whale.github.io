@@ -207,3 +207,21 @@ setLang(q === 'en' || q === 'zh' ? q : (saved === 'en' ? 'en' : 'zh'), true);
 
 window.Site = {lang, t, B, setLang, onLang, reduceMotion, hasWebGL, PROJECTS, href, symbolSVG, fillSymbols, BASE};
 })();
+
+/* ---------- sections ease in as they reach the viewport (skipped under reduced motion; about.js runs its own) ---------- */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.dataset.page === 'about') return;
+  const go = () => {
+    const els = [...document.querySelectorAll('.sec-head, .atlas-l, .legend, .pcard, .tl-lane, .chap-b > *:not(.chap-h), .brief, .kpis')]
+      .filter(el => el.getBoundingClientRect().top > innerHeight*.9);          // leave what is already on screen alone
+    els.forEach(el => el.classList.add('rise'));
+    document.querySelectorAll('.cards .pcard.rise').forEach((el, i) => el.style.transitionDelay = (i % 2)*110 + 'ms');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),
+      {rootMargin:'0px 0px -6% 0px'});
+    els.forEach(el => io.observe(el));
+    // safety net: anything the observer missed shows once it is on screen
+    const sweep = () => els.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
+    addEventListener('scroll', () => requestAnimationFrame(sweep), {passive:true}); setTimeout(sweep, 1500);
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+})();

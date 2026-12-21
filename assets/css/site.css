@@ -720,3 +720,8 @@ a.map-lab:hover .cl-n{text-decoration:underline;text-underline-offset:3px}
   .pviz-fx{margin:0 16px 10px}
   .pviz-side{padding-bottom:6px}
 }
+
+/* scroll-in (site.js adds .rise only to blocks below the first screen) */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rise.in{opacity:1;transform:none}
+@media print{.rise{opacity:1;transform:none}}
