@@ -60,7 +60,7 @@
       <div><b class="num">100</b><span lang="zh">轮连续任务</span><span lang="en">consecutive tasks</span></div>
       <div><b class="num">1,045</b><span lang="zh">个判分点</span><span lang="en">scoring checks</span></div>
       <div><b class="num">6</b><span lang="zh">组对照条件</span><span lang="en">experimental conditions</span></div>
-      <div><b class="num">κ ≈ 0.96</b><span lang="zh">两位评审的打分一致性</span><span lang="en">agreement between two judges</span></div>
+      <div><b class="num">κ ≈ 0.96</b><span lang="zh">两位 AI 判官的打分一致性</span><span lang="en">agreement between two AI judges</span></div>
     </div>
   </div>
 </header>
@@ -72,7 +72,7 @@
   <dl>
     <div><dt><span lang="zh">我的角色</span><span lang="en">Role</span></dt><dd><span lang="zh">字节跳动 Seed 外部评测专家，负责评测的整体设计和题包构建。</span><span lang="en">External evaluation expert for ByteDance Seed, responsible for the benchmark design and task set.</span></dd></div>
     <div><dt><span lang="zh">做了什么</span><span lang="en">What I did</span></dt><dd><span lang="zh">设计 100 轮、不可重置的在岗学习场景，按 K0–K6 分层埋入团队未成文的规则，用六组消融对照和预注册的效度闸门，区分模型学到的能力和原本就有的能力。</span><span lang="en">Designed a 100-round, no-reset on-the-job scenario, embedded unwritten team rules across K0–K6 tiers, and used six ablation conditions plus pre-registered validity gates to separate what a model learns from what it already knows.</span></dd></div>
-    <div><dt><span lang="zh">结果</span><span lang="en">Results</span></dt><dd class="res"><span lang="zh">100 轮、1,045 个判分点的题包；双判官一致性 κ≈0.96；单个强模型单次全开运行，整单通过率 42%。</span><span lang="en">A 100-round task set with 1,045 graded checks; judge agreement κ≈0.96; 42% end-to-end pass rate in a single full-condition run on one strong model.</span></dd></div>
+    <div><dt><span lang="zh">结果</span><span lang="en">Results</span></dt><dd class="res"><span lang="zh">100 轮、1,045 个判分点的题包；两位 AI 判官的一致性 κ≈0.96。</span><span lang="en">A 100-round task set with 1,045 graded checks; agreement between two AI judges κ≈0.96.</span></dd></div>
   </dl>
 </section>
 <!-- ============ 1 why ============ -->
@@ -151,9 +151,9 @@
     </figure>
     <p style="margin-top:36px"><span lang="zh">评测需要确认得分来自工作中的学习，而不是模型原本具备的知识。因此判分点按知识来源分为七层，其中下面三层<span class="nw">不计入学习。</span></span><span lang="en">The benchmark needs to establish that a score comes from learning on the job rather than from what the model already knew. The scoring checks are therefore grouped into seven layers by the source of the knowledge, and the bottom three do not count as learning.</span></p>
     <figure class="fig panel">
-      <div class="panel-h"><h3><span lang="zh">七层知识分类，下三层不计入学习</span><span lang="en">Seven knowledge layers; the bottom three do not count as learning</span></h3><span><span lang="zh">右侧为一次运行的通过率</span><span lang="en">right: pass rate in one run</span></span></div>
+      <div class="panel-h"><h3><span lang="zh">七层知识分类，下三层不计入学习</span><span lang="en">Seven knowledge layers; the bottom three do not count as learning</span></h3><span><span lang="zh">右侧为模型要做的事</span><span lang="en">right: what the model has to do</span></span></div>
       <div class="chart" id="ch-pyr"></div>
-      <figcaption class="fig-cap"><span lang="zh">通过率来自一个强模型在全开条件下对前 50 轮的一次运行，按判分点统计。由于只运行了一次，没有方差数据。K0 和 K6 <span class="nw">未单独统计。</span></span><span lang="en">Pass rates come from a single run of the first 50 rounds on one strong model with all signals provided, counted per scoring check. Because there was only one run, there is no variance estimate. K0 and K6 were not counted separately.</span></figcaption>
+      <figcaption class="fig-cap"><span lang="zh">出题时先确定每个判分点属于哪一层。同一项任务可以<span class="nw">包含多层。</span></span><span lang="en">Each scoring check is assigned to a layer when the task is written. One task can contain several layers.</span></figcaption>
     </figure>
   </div>
 </section>
@@ -171,26 +171,18 @@
   </div>
 </section>
 
-<!-- ============ 5 results ============ -->
+<!-- ============ 5 scoring ============ -->
 <section class="chap" aria-labelledby="h-5">
-  <h2 class="chap-h" id="h-5"><span lang="zh">初步结果</span><span lang="en">Preliminary results</span></h2>
+  <h2 class="chap-h" id="h-5"><span lang="zh">判分方式</span><span lang="en">Scoring</span></h2>
   <div class="chap-b">
-    <p class="lead"><span lang="zh">这次运行中，模型较好地学会了格式类规则，但基本没有学会业务<span class="nw">判断类规则。</span></span><span lang="en">In this run, the model picked up the formatting rules well but almost none of the business-judgment rules.</span></p>
-    <p><span lang="zh">一个强模型在全开条件下单次运行，整单通过率为 42%，与原版处于同一量级。当轮写明的要求基本都能完成，需要自行学习的规则约有六到七成做对。由于只测试了一个模型、运行了一次，这些数字只用于说明方向，<span class="nw">不作为结论。</span></span><span lang="en">In a single run on one strong model with all signals provided, 42% of tasks passed end to end, which is of the same order as the original benchmark. The model met written requirements almost every time, and applied about two-thirds of the rules it had to learn on its own. Since this is one model and one run, the figures indicate a direction rather than a conclusion.</span></p>
-    <figure class="fig">
-      <div id="kpis"></div>
-      <div class="split-73" style="margin-top:24px">
-        <div class="panel">
-          <div class="panel-h"><h3><span lang="zh">格式类与业务判断类规则的对比</span><span lang="en">Formatting rules vs. business-judgment rules</span></h3><span><span lang="zh">规则正确应用的比例</span><span lang="en">share of rules applied correctly</span></span></div>
-          <div class="chart" id="ch-fmt"></div>
-        </div>
-        <div class="panel">
-          <div class="panel-h"><h3><span lang="zh">整单通过率与原版对比</span><span lang="en">End-to-end pass rate vs. the original</span></h3></div>
-          <div class="chart" id="ch-vs"></div>
-        </div>
-      </div>
-      <figcaption class="fig-cap"><span lang="zh">左：单个强模型、单次运行，没有对照组，仅说明方向。右：原版为公开数据；两者的场景和模型都不同，<span class="nw">仅比较量级。</span></span><span lang="en">Left: one strong model, one run and no control group, so the result indicates a direction only. Right: the original figure is public; the settings and models differ, so only the order of magnitude is comparable.</span></figcaption>
+    <p class="lead"><span lang="zh">有明确对错的部分由脚本检查，需要理解语义的部分由两位 AI 判官<span class="nw">各自盲评。</span></span><span lang="en">Scripts check whatever has a clear right or wrong answer; two AI judges independently and blindly score whatever requires understanding meaning.</span></p>
+    <p><span lang="zh">脚本负责字号、版式和硬性业务条件。判官看到的样本是匿名的，也不知道它来自哪一组条件；两人有分歧时，先裁决<span class="nw">再计分。</span></span><span lang="en">Scripts cover font sizes, layout and hard business constraints. The judges see anonymized samples and are not told which condition they come from. When the two disagree, the disagreement is resolved before the score is counted.</span></p>
+    <figure class="fig panel">
+      <div class="panel-h"><h3><span lang="zh">一份提交如何得到分数</span><span lang="en">How a submission is scored</span></h3></div>
+      <div class="chart" id="ch-score"></div>
+      <figcaption class="fig-cap"><span lang="zh">κ 衡量两位判官在独立判断时的一致程度，1 为<span class="nw">完全一致。</span></span><span lang="en">κ measures how closely the two judges agree when scoring independently; 1 is perfect agreement.</span></figcaption>
     </figure>
+    <p style="margin-top:36px"><span lang="zh">中途曾尝试让脚本也判断语义。复核时构造了 4 个反例，脚本全部误判为通过，于是把语义部分<span class="nw">交回判官。</span></span><span lang="en">At one point the scripts were also used to judge meaning. A review constructed four counterexamples, and the scripts wrongly passed all of them, so that part went back to the judges.</span></p>
   </div>
 </section>
 
@@ -329,21 +321,19 @@ addEventListener('DOMContentLoaded', () => {
 
   /* ---------- 3. pyramid + pass rates ---------- */
   const K = [
-    {k:'K0', zh:'常识', en:'Common sense', s:'Common sense', learn:0, v:null},
-    {k:'K1', zh:'当轮写明', en:'Written in the task', s:'Written', learn:0, v:92.7},
-    {k:'K2', zh:'有先例可参照', en:'A precedent to copy', s:'Precedent', learn:0, v:92.8},
-    {k:'K3', zh:'从旧稿归纳', en:'Worked out from old files', s:'Old files', learn:1, v:68.5},
-    {k:'K4', zh:'从反馈推广', en:'Learned from feedback', s:'Feedback', learn:2, v:69.2},
-    {k:'K5', zh:'规则更新', en:'A rule that changed', s:'Rule change', learn:3, v:65.0},
-    {k:'K6', zh:'多条规则叠加', en:'Several at once', s:'Stacked', learn:4, v:null}];
+    {k:'K0', zh:'常识', en:'Common sense', s:'Common sense', learn:0, d:{zh:'不用学', en:'nothing to learn'}},
+    {k:'K1', zh:'当轮写明', en:'Written in the task', s:'Written', learn:0, d:{zh:'认真读', en:'read carefully'}},
+    {k:'K2', zh:'有先例可参照', en:'A precedent to copy', s:'Precedent', learn:0, d:{zh:'查到后照做', en:'look it up and copy'}},
+    {k:'K3', zh:'从旧稿归纳', en:'Worked out from old files', s:'Old files', learn:1, d:{zh:'从多份旧稿中找出规律', en:'find the pattern across files', nz:'找出规律', ne:'find the pattern'}},
+    {k:'K4', zh:'从反馈推广', en:'Learned from feedback', s:'Feedback', learn:2, d:{zh:'把一次批改用到同类问题', en:'apply one correction to similar cases', nz:'用到同类问题', ne:'apply it elsewhere'}},
+    {k:'K5', zh:'规则更新', en:'A rule that changed', s:'Rule change', learn:3, d:{zh:'停用旧做法，之后一直用新的', en:'drop the old practice for good', nz:'停用旧做法', ne:'drop the old way'}},
+    {k:'K6', zh:'多条规则叠加', en:'Several at once', s:'Stacked', learn:4, d:{zh:'在一项任务里同时用对', en:'get them all right in one task', nz:'同时用对', ne:'all right at once'}}];
   Charts.svg(document.getElementById('ch-pyr'), (w, P) => {
-    const narrow = w < 600, rowH = narrow ? 40 : 46, top = 30, H = top + rowH*7 + 12;
+    const narrow = w < 600, rowH = narrow ? 40 : 46, top = 8, H = top + rowH*7 + 8;
     const lw = narrow ? 104 : 214, bw = narrow ? Math.max(84, w - lw - 128) : Math.min(380, w*.38), px0 = lw + 10, pcx = px0 + bw/2;
-    const bx0 = px0 + bw + (narrow ? 10 : 28), bx1 = w - 44, BX = v => bx0 + v/100*(bx1 - bx0);
+    const bx0 = px0 + bw + (narrow ? 8 : 28);
     const shades = [P.c2, mix(P.c2, P.c, .35), mix(P.c2, P.c, .7), P.c, mix(P.c, '#0b1a55', .35)];
-    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${T({zh:'K0 到 K6 七层知识，写明的要求通过率约 93%，需要自行学习的规则约 65% 到 69%', en:'Seven layers K0–K6; written requirements pass about 93%, rules to learn 65–69%'})}">`;
-    s += txt(bx0, 14, T({zh:'一次运行的通过率', en:'Pass rate, one run'}), {size:12, fill:P.ink3});
-    [0, 50, 100].forEach(v => { s += `<line x1="${BX(v)}" x2="${BX(v)}" y1="${top - 6}" y2="${top + rowH*7}" stroke="${v ? P.grid : P.ink3}"/>`; if (!narrow || v !== 50) s += txt(BX(v), H - 0, v + '%', {anchor:'middle', size:12, fill:P.ink3}); });
+    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${T({zh:'K0 到 K6 七层知识来源，以及每一层需要模型做什么', en:'Seven knowledge layers K0–K6 and what each one asks of the model'})}">`;
     for (let i = 0; i < 7; i++){
       const L = K[6 - i], y = top + i*rowH, lvl = 6 - i;           // top row = K6
       const a = bw*(i + 1.2)/8.2, b = bw*(i + 2.2)/8.2;
@@ -351,15 +341,8 @@ addEventListener('DOMContentLoaded', () => {
       s += `<path d="M${(pcx - a/2).toFixed(1)} ${y + 2}h${a.toFixed(1)}L${(pcx + b/2).toFixed(1)} ${y + rowH - 2}h${(-b).toFixed(1)}z" fill="${fill}"/>`;
       s += txt(pcx, y + rowH/2 + 5, L.k, {anchor:'middle', size:13, weight:600, fill:L.learn >= 2 ? '#fff' : P.ink});
       s += txt(lw, y + rowH/2 + 5, narrow && Site.lang() === 'en' ? L.s : T(L), {anchor:'end', size:narrow ? 12 : 14, fill:L.learn ? P.ink : P.ink3, weight:L.learn ? 600 : null});
-      // bar
-      s += `<rect x="${bx0}" y="${y + rowH/2 - 7}" width="${bx1 - bx0}" height="14" fill="${P.grid}" opacity=".45"/>`;
-      if (L.v != null){ s += `<rect x="${bx0}" y="${y + rowH/2 - 7}" width="${(BX(L.v) - bx0).toFixed(1)}" height="14" fill="${L.learn ? P.c : P.n}"/>` + txt(bx1 + 6, y + rowH/2 + 5, L.v.toFixed(1) + '%', {size:12, weight:600, fill:L.learn ? P.cInk : P.ink}); }
-      else s += txt(bx0 + 6, y + rowH/2 + 4, T({zh:'未单独统计', en:'not counted'}), {size:12, fill:P.ink3});
+      s += txt(bx0, y + rowH/2 + 5, narrow ? T({zh:L.d.nz || L.d.zh, en:L.d.ne || L.d.en}) : T(L.d), {size:narrow ? 12 : 14, fill:L.learn ? P.ink : P.ink3});
     }
-    // dashed reference at the written-requirement level, across the learn rows
-    const ref = BX(92.7);
-    s += `<line x1="${ref}" x2="${ref}" y1="${top + rowH*1 - 18}" y2="${top + rowH*6 - 4}" stroke="${P.ink}" stroke-dasharray="3 3"/>`;
-    if (!narrow) s += txt(ref - 6, top + rowH*1 - 6, T({zh:'写明要求的通过率', en:'written requirements'}), {anchor:'end', size:12, fill:P.ink2});
     // group brackets on the far left, labels written sideways
     const gx = 20, ly0 = top + 4, ly1 = top + rowH*4 - 4, gy0 = top + rowH*4 + 4, gy1 = top + rowH*7 - 4;
     const side = (y0, y1, t, c, wt) => `<path d="M${gx + 6} ${y0}h-6v${y1 - y0}h6" fill="none" stroke="${c}" stroke-width="1.6"/><text transform="translate(${gx - 8} ${(y0 + y1)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" style="fill:${wt}">${Charts.esc(T(t))}</text>`;
@@ -381,29 +364,40 @@ addEventListener('DOMContentLoaded', () => {
       <b class="eq-op" aria-hidden="true">=</b>
       <p class="eq-r">${Site.B(e.res.zh, e.res.en)}</p></div>`).join('');
 
-  /* ---------- 5. results ---------- */
-  Charts.kpis(document.getElementById('kpis'), [
-    {label:{zh:'整单通过', en:'Tasks passed end to end'}, value:'42%', note:{zh:'一个强模型，全开条件单次运行', en:'one strong model, one run with all signals'}},
-    {label:{zh:'写明的要求', en:'Written requirements'}, value:'≈93%', note:{zh:'基本都能完成', en:'met almost every time'}},
-    {label:{zh:'需要自行学习的规则', en:'Rules it had to learn'}, value:'65–69%', note:{zh:'约六到七成', en:'about two-thirds'}},
-    {label:{zh:'业务判断类规则', en:'Business-judgment rules'}, value:'0–8%', note:{zh:'格式类为 90–100%', en:'formatting rules: 90–100%'}, neutral:true}
-  ]);
-  Charts.svg(document.getElementById('ch-fmt'), (w, P) => {
-    const H = 260, m = {l:42, r:8, t:26, b:44}, ih = H - m.t - m.b, iw = w - m.l - m.r, Y = v => m.t + ih*(1 - v/100);
-    const groups = [{lab:{zh:'反馈后迁移', en:'After feedback'}, v:[100, 0]}, {lab:{zh:'规则更新后', en:'After a rule change'}, v:[90, 8.3]}];
-    const gw = iw/2, bw = Math.min(56, gw*.28);
-    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${T({zh:'反馈后迁移：格式 100%，业务 0%；规则更新后：格式 90%，业务 8.3%', en:'After feedback: formatting 100%, business 0%. After a rule change: formatting 90%, business 8.3%'})}">`;
-    [0, 25, 50, 75, 100].forEach(v => { s += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? P.grid : P.ink3}"/>` + txt(m.l - 8, Y(v) + 4, v + '%', {anchor:'end', size:12, fill:P.ink3}); });
-    groups.forEach((g, i) => { const cx = m.l + gw*(i + .5);
-      g.v.forEach((v, j) => { const x = cx + (j ? 4 : -4 - bw), c = j ? P.down : P.c, h = ih*v/100;
-        s += `<rect x="${x}" y="${Y(v) - (v ? 0 : 1.5)}" width="${bw}" height="${Math.max(1.5, h)}" fill="${c}"/>`;
-        s += txt(x + bw/2, Y(v) - 8, (v % 1 ? v.toFixed(1) : v) + '%', {anchor:'middle', size:13, weight:600, fill:j ? P.down : P.cInk}); });
-      s += txt(cx, H - m.b + 20, T(g.lab), {anchor:'middle', size:13, fill:P.ink2}); });
-    const ly = H - 8; s += `<rect x="${m.l}" y="${ly - 10}" width="12" height="12" fill="${P.c}"/>` + txt(m.l + 18, ly, T({zh:'格式、版式类', en:'Formatting'}), {size:12, fill:P.ink2});
-    const l2 = m.l + (Site.lang() === 'en' ? 104 : 110); s += `<rect x="${l2}" y="${ly - 10}" width="12" height="12" fill="${P.down}"/>` + txt(l2 + 18, ly, T({zh:'业务判断类', en:'Business judgment'}), {size:12, fill:P.ink2});
+  /* ---------- 5. scoring flow ---------- */
+  Charts.svg(document.getElementById('ch-score'), (w, P) => {
+    const narrow = w < 640, W = narrow ? w : Math.min(w, 860), H = narrow ? 392 : 226;
+    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${T({zh:'提交分为两路：脚本检查有明确对错的部分；两位 AI 判官盲评语义部分，分歧经裁决后，与脚本结果合并计分', en:'A submission splits in two: scripts check clear-cut items; two AI judges blindly score meaning, disagreements are resolved, and both results are combined'})}">`;
+    const box = (x, y, bw, bh, a, b, on) => `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${on ? P.c : mix(P.c2, '#ffffff', .5)}"/>`
+      + txt(x + bw/2, y + bh/2 + (b ? -3 : 5), T(a), {anchor:'middle', size:14, weight:600, fill:on ? '#fff' : P.ink})
+      + (b ? txt(x + bw/2, y + bh/2 + 16, T(b), {anchor:'middle', size:12, fill:on ? '#fff' : P.ink2}) : '');
+    const arr = d => `<path d="${d}" fill="none" stroke="${P.ink3}" stroke-width="1.5"/>`;
+    const head = (x, y, down) => `<path d="${down ? `M${x - 5} ${y - 8}h10l-5 8z` : `M${x - 8} ${y - 5}v10l8-5z`}" fill="${P.ink3}"/>`;
+    const sub = {zh:'一份提交', en:'Submission'}, scr = {zh:'脚本检查', en:'Scripts'}, scr2 = {zh:'字号、版式、业务条件', en:'layout, hard constraints'},
+      ja = {zh:'AI 判官 A', en:'AI judge A'}, jb = {zh:'AI 判官 B', en:'AI judge B'}, bl = {zh:'匿名盲评', en:'blind'}, res = {zh:'裁决分歧', en:'Resolve'}, kap = {zh:'κ≈0.96', en:'κ≈0.96'}, tot = {zh:'合并计分', en:'Score'},
+      l1 = {zh:'有明确对错', en:'clear right or wrong'}, l2 = {zh:'需要理解语义', en:'needs understanding'};
+    if (!narrow){
+      const c = [0, W*.27, W*.58, W*.85], bw = [W*.14, W*.2, W*.17, W*.15], y1 = 24, yA = 104, yB = 166, bh = 52, mid = 113;
+      s += box(c[0], mid - 26, bw[0], bh, sub);
+      const x0 = c[0] + bw[0], xs = x0 + 18, ym = (yA + yB + bh)/2, xj = c[1] + bw[1];
+      s += arr(`M${x0} ${mid}H${xs}V${y1 + 26}H${c[1] - 4}M${xs} ${mid}V${ym}H${c[1] - 14}M${c[1] - 14} ${yA + 26}V${yB + 26}M${c[1] - 14} ${yA + 26}H${c[1] - 4}M${c[1] - 14} ${yB + 26}H${c[1] - 4}`);
+      s += head(c[1], y1 + 26) + head(c[1], yA + 26) + head(c[1], yB + 26);
+      s += txt(c[1], y1 - 9, T(l1), {size:12, fill:P.ink3}) + txt(c[1], yA - 9, T(l2), {size:12, fill:P.ink3});
+      s += box(c[1], y1, bw[1], bh, scr, scr2) + box(c[1], yA, bw[1], bh, ja, bl) + box(c[1], yB, bw[1], bh, jb, bl);
+      s += arr(`M${xj} ${yA + 26}H${xj + 20}V${yB + 26}H${xj}M${xj + 20} ${ym}H${c[2] - 4}`) + head(c[2], ym) + box(c[2], ym - 26, bw[2], bh, res) + txt((xj + 20 + c[2])/2, ym - 9, T(kap), {anchor:'middle', size:12, fill:P.ink2});
+      const xt = c[3] - 22;
+      s += arr(`M${xj} ${y1 + 26}H${xt}V${mid}M${c[2] + bw[2]} ${ym}H${xt}V${mid}H${c[3] - 4}`) + head(c[3], mid) + box(c[3], mid - 26, bw[3], bh, tot, null, 1);
+    } else {
+      const g = 14, hw = (W - g)/2, bh = 50, cx1 = hw/2, cx2 = hw + g + hw/2, qw = (hw - 8)/2, x2 = hw + g;
+      s += box(W*.25, 0, W*.5, 40, sub) + arr(`M${W/2} 40V56M${cx1} 56H${cx2}M${cx1} 56V68M${cx2} 56V68`);
+      s += txt(cx1, 86, T(l1), {anchor:'middle', size:12, fill:P.ink3}) + txt(cx2, 86, T(l2), {anchor:'middle', size:12, fill:P.ink3});
+      s += arr(`M${cx1} 94V112M${cx2} 94V112`) + head(cx1, 116, 1) + head(cx2, 116, 1);
+      s += box(0, 116, hw, 190, scr) + box(x2, 116, hw, bh, ja, bl) + box(x2, 174, hw, bh, jb, bl);
+      s += arr(`M${cx2} 224V252`) + head(cx2, 256, 1) + txt(cx2 + 12, 245, T(kap), {size:12, fill:P.ink2}) + box(x2, 256, hw, bh, res);
+      s += arr(`M${cx1} 306V324H${cx2}V306M${W/2} 324V340`) + head(W/2, 344, 1) + box(W*.25, 344, W*.5, 44, tot, null, 1);
+      s += txt(cx1, 234, T({zh:'字号、版式', en:'fonts, layout'}), {anchor:'middle', size:12, fill:P.ink2}) + txt(cx1, 252, T({zh:'硬性业务条件', en:'hard constraints'}), {anchor:'middle', size:12, fill:P.ink2});
+    }
     return s + '</svg>'; });
-  Charts.bar(document.getElementById('ch-vs'), {height:260, yMax:100, yTicks:4, fmt:v => v + '%', title:{zh:'整单通过率：原版 43%，中文版 42%', en:'End-to-end pass: original 43%, Chinese version 42%'},
-    data:[{label:{zh:'原版·两者都有', en:'Original, both'}, value:43, color:'n'}, {label:{zh:'中文版·全开', en:'Mine, all on'}, value:42, color:'c'}]});
 
   /* ---------- 6. memory sketches ---------- */
   Charts.svg(document.getElementById('ch-m1'), (w, P) => { // notes: log vs distilled

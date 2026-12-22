@@ -138,7 +138,7 @@ const STARS = [
   {id:'c2b', cl:'c2', shape:'circle',   m:15.7, y:.625, z:-.5,  s:.76, strata:5},
   {id:'c2c', cl:'c2', shape:'circle',   m:17.3, y:.585, z:-1.05,s:.56, rings:2},
   {id:'sd1', cl:'sd', shape:'diamond',  m:19.1, y:.12,  z:.35,  s:.8,  rings:3},
-  {id:'sd5', cl:'sd', shape:'diamond',  m:19.6, y:.26,  z:.85,  s:.82, fill:.42},
+  {id:'sd5', cl:'sd', shape:'diamond',  m:19.6, y:.26,  z:.85,  s:.82, strata:7},
   {id:'sd2', cl:'sd', shape:'diamond',  m:20.2, y:.185, z:-.3,  s:1.08, rings:1},
   {id:'sd3', cl:'sd', shape:'diamond',  m:20.8, y:.07,  z:.65,  s:.64, rings:1},
   {id:'sd4', cl:'sd', shape:'diamond',  m:21.2, y:.235, z:.1,   s:.72, twin:1}
@@ -157,7 +157,7 @@ const MET = {
   sd2:{n:'1,045', t:{zh:'个判分点', en:'graded checks'}, full:{zh:'1,045 个判分点', en:'1,045 graded checks'}},
   sd3:{n:'6', t:{zh:'组对照', en:'comparison groups'}, full:{zh:'6 组对照', en:'6 comparison groups'}},
   sd4:{n:'κ≈0.96', t:{zh:'双判官一致性', en:'agreement between two judges'}, full:{zh:'双判官一致性 κ≈0.96', en:'Agreement between two judges κ≈0.96'}},
-  sd5:{n:'42%', t:{zh:'单次全开实跑整单通过', en:'tasks passed, one full run'}, full:{zh:'单次全开实跑，整单通过 42%', en:'42% of tasks passed end to end in one full run'}},
+  sd5:{n:'K0–K6', t:{zh:'七层知识来源', en:'seven knowledge layers'}, full:{zh:'判分点按知识来源分为 K0–K6 七层', en:'Scoring checks grouped into seven knowledge layers, K0–K6'}},
   ks1:{n:'+1.01%', t:{zh:'从未下单用户广告转化', en:'ad conversion, first-time buyers'}, full:{zh:'从未下单用户广告转化 +1.01%', en:'Ad conversion for users who had never ordered +1.01%'}},
   ks2:{n:'+5.3%', t:{zh:'粗排通过的用户-类目对', en:'user–category pairs past pre-ranking'}, full:{zh:'粗排通过的用户-类目对占比 +5.3%', en:'Share of user–category pairs past pre-ranking +5.3%'}},
   ks3:{n:'+0.4%', t:{zh:'买家渗透率', en:'buyer penetration'}, full:{zh:'买家渗透率 +0.4%', en:'Buyer penetration +0.4%'}},
