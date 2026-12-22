@@ -68,7 +68,7 @@
       <div><b class="num">2,247</b><span lang="zh">条降权与过滤规则整理进原因库</span><span lang="en">deboost and filter rules in the reason library</span></div>
       <div><b class="num">100+</b><span lang="zh">日均调用</span><span lang="en">calls a day</span></div>
       <div><b class="num">+23.47pp</b><span lang="zh">Oncall 事前拦截率</span><span lang="en">tickets resolved before filing</span></div>
-      <div><b class="num">0.54h → 0.33h</b><span lang="zh">单均值班工时</span><span lang="en">on-call time per ticket</span></div>
+      <div><b class="num">3.54h → 2.33h</b><span lang="zh">单均值班工时</span><span lang="en">on-call time per ticket</span></div>
     </div>
   </div>
 </header>
@@ -80,7 +80,7 @@
   <dl>
     <div><dt><span lang="zh">我的角色</span><span lang="en">Role</span></dt><dd><span lang="zh">独立负责流量诊断智能化，包括两个产品的设计、数据基建和上线。</span><span lang="en">Sole owner of traffic-diagnosis automation, covering product design, data groundwork and launch for two tools.</span></dd></div>
     <div><dt><span lang="zh">做了什么</span><span lang="en">What I did</span></dt><dd><span lang="zh">设计代码与模型分工的诊断架构，按准确率链路逐环补强；把 2,247 条降权与过滤规则翻译成业务语言并决定透出范围；同一套能力做成给推荐产研的 CLI 和给运营的 Oncall 助手；用一千条样本的批量分析，把「高爆低转」从逐条排查变成分流规则。</span><span lang="en">Designed a diagnosis architecture that splits work between code and model, and raised accuracy step by step along the chain; translated 2,247 deboost and filter rules into business language and decided what ops can see; shipped the same engine as a CLI for rec engineers and an on-call assistant for ops; used a 1,000-item batch analysis to turn high exposure with low conversion from case-by-case checks into triage rules.</span></dd></div>
-    <div><dt><span lang="zh">结果</span><span lang="en">Results</span></dt><dd class="res"><span lang="zh">事前拦截率 +23.47pp，单均值班工时 0.54h → 0.33h，日均调用 100+。</span><span lang="en">Pre-ticket deflection +23.47pp, on-call time per ticket 0.54h → 0.33h, 100+ daily calls.</span></dd></div>
+    <div><dt><span lang="zh">结果</span><span lang="en">Results</span></dt><dd class="res"><span lang="zh">事前拦截率 +23.47pp，单均值班工时 3.54h → 2.33h，日均调用 100+。</span><span lang="en">Pre-ticket deflection +23.47pp, on-call time per ticket 3.54h → 2.33h, 100+ daily calls.</span></dd></div>
   </dl>
 </section>
 <!-- ============ 1 problem ============ -->
@@ -412,10 +412,10 @@ addEventListener('DOMContentLoaded', () => {
     {label:{zh:'原因库', en:'Reason library'}, value:'2,247', note:{zh:'条降权与过滤规则，均附释义', en:'deboost and filter rules, each with an explanation'}},
     {label:{zh:'日均调用', en:'Calls a day'}, value:'100+', note:{zh:'CLI 和 Oncall 助手合计', en:'CLI and on-call assistant together'}},
     {label:{zh:'Oncall 事前拦截率', en:'Resolved before filing'}, value:'+23.47pp', note:{zh:'高频问题在提单前得到解决', en:'common questions resolved before a ticket'}},
-    {label:{zh:'单均值班工时', en:'On-call time per ticket'}, value:'0.33h', delta:{text:{zh:'上线前为 0.54h', en:'0.54h before launch'}, dir:'up'}}
+    {label:{zh:'单均值班工时', en:'On-call time per ticket'}, value:'2.33h', delta:{text:{zh:'上线前为 3.54h', en:'3.54h before launch'}, dir:'up'}}
   ]);
-  Charts.bar(document.getElementById('ch-hours'), {height:200, yMax:0.6, yTicks:3, fmt:v => v.toFixed(2) + 'h', yFmt:v => v.toFixed(1),
-    data:[{label:{zh:'上线前', en:'Before'}, value:0.54, color:'n'}, {label:{zh:'上线后', en:'After'}, value:0.33, color:'c'}]});
+  Charts.bar(document.getElementById('ch-hours'), {height:200, yMax:4, yTicks:4, fmt:v => v.toFixed(2) + 'h', yFmt:v => v.toFixed(0),
+    data:[{label:{zh:'上线前', en:'Before'}, value:3.54, color:'n'}, {label:{zh:'上线后', en:'After'}, value:2.33, color:'c'}]});
   Charts.svg(document.getElementById('ch-deflect'), (w, P) => { // 100 incoming questions, ~23 more stopped before a ticket
     const n = 10, gap = 4, sz = Math.min(18, (Math.min(w, 300) - gap*(n - 1))/n), H = n*(sz + gap) + 8;
     let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${Site.t({zh:'每 100 个高频问题中，多拦截约 23 个', en:'Of every 100 common questions, about 23 more resolved before a ticket'})}">`;
